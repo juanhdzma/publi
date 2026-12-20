@@ -44,7 +44,7 @@ curl -sI http://localhost:8002/_astro/<hash>.css | grep -i x-frame
 El HTML sale con `expires -1` (`Cache-Control: no-cache`) a propósito: es lo único que no puede cachearse,
 porque referencia los `/_astro/` hasheados y un deploy nuevo los renombra.
 
-**`npm run check` no alcanza si tocas `global.css`.** Las directivas inválidas de Tailwind
+**`npm run check` no alcanza si tocas `src/styles/`.** Las directivas inválidas de Tailwind
 solo aparecen en `build`. Ya pasó dos veces: `check` daba 0 errores y `build` fallaba.
 
 El container tiene healthcheck. Esperar a que resuelva antes de dar algo por bueno:
@@ -60,11 +60,12 @@ container no estaba sirviendo. `curl` no miente, el browser sí.
 
 ---
 
-## Estilos: todo en `global.css`
+## Estilos: todo en `src/styles/`
 
 **Regla dura: las páginas y componentes no llevan utilities de tipografía ni de color.**
 Solo layout (grid, flex, gaps, márgenes) más las clases del sistema definidas en
-`src/styles/global.css` bajo `@layer components`.
+`src/styles/` bajo `@layer components` (`global.css` solo importa: `theme.css`, `base.css`,
+`components/*.css`; ninguno pasa de 300 líneas).
 
 El motivo es concreto: cuando los estilos estaban repartidos como utilities en cada `.astro`,
 un rediseño dejó `/tags/` atrás con el diseño viejo porque había que acordarse de tocarla.
@@ -107,7 +108,8 @@ citas y reading time. **Las páginas no llaman `getCollection` directo**: `Conte
 trae la entrada cruda para `render()`.
 
 La atribución de una cita se infiere: por defecto el autor del libro, o el del sitio en un
-ensayo. `source` solo se usa cuando la frase es de un tercero.
+ensayo. `source` solo se usa cuando la frase es de un tercero. En `quotes.yml` la obra es
+`work` y `source` no existe.
 
 **Reglas de atribución y publicación de citas:**
 
@@ -126,8 +128,11 @@ ensayo. `source` solo se usa cuando la frase es de un tercero.
 La lógica de atribución está en `src/lib/attribution.ts` (`npm test`, con `node --test`; toda `src/lib` salvo `content.ts` está libre de `astro:content` para poder probarse).
 
 `getAllTags()` recorre entradas **y** citas sueltas y devuelve `entries` y `quotes` por
-separado, más `items` y `quoteItems` ya agrupados por tag: el filtro del home solo puede esconder entradas, y si el chip mostrara el total el
-número no coincidiría con lo que filtra. El total es `tagTotal(tag)`.
+separado, más `items` y `quoteItems` ya agrupados por tag. El chip del home muestra `entries`
+(lo que hay en la lista de la categoría); el total con citas es `tagTotal(tag)`.
+
+Los textos de UI viven en `src/lib/copy.ts`. Las imágenes de un libro o ensayo son locales, van
+junto al `.md` (`books/<slug>/index.md` + la imagen al lado) y Astro las optimiza.
 
 Si agregas un campo al schema, actualiza también el README — es la referencia de publicación.
 
@@ -143,7 +148,7 @@ se usa.
 (8 `@font-face` en vez de 20). Ya no hay script ni chequeo en CI: si se actualiza
 fontsource y cambian los `unicode-range`, hay que rehacer el recorte.
 
-**Cambiar una font toca tres lugares**: `fonts.css`, el `@theme` de `global.css` y el
+**Cambiar una font toca tres lugares**: `fonts.css`, el `@theme` de `theme.css` y el
 `import` del preload en `BaseLayout.astro`. Tocar solo el último deja precargando la font
 anterior, y no falla el build ni el check.
 
@@ -184,13 +189,18 @@ corresponde.
 
 - **`astro check` reporta 0 hints ahora.** Si aparece uno, suele ser una API de zod 4
   deprecada (`z.string().url()` → `z.url()`).
-- El **filtro de categorías del home** es JS vanilla en `TagFilter.astro`. Usa `aria-pressed`
-  como fuente de verdad del estado: el estilo sale del atributo, no de una clase paralela.
-  El estado se refleja en `?tags=` con `replaceState` — con `pushState` cada click sería una
-  entrada de historial y salir del home costaría N backs.
-- El filtro esconde filas con `[hidden]`, y `:last-child` **es estructural**: no salta las
-  escondidas. Por eso el borde de la última fila se resuelve con
-  `.row:not([hidden]):not(:has(~ .row:not([hidden])))` y no con `last:border-0`.
+- **Los chips de categoría son links a `/tags/<slug>/`, sin JS.** El filtro del home corría en
+  el cliente y se sacó: filtrar es navegar a una página estática.
+- **Las entradas con `publishedAt` posterior a hoy no se publican** (fechas YYYY-MM-DD en UTC;
+  el día de hoy ya cuenta). El sitio es estático: una entrada programada sale en el primer
+  build posterior a su fecha.
+- **El link del RSS a una cita suelta va absoluto** (`/quotes/#id`): con `trailingSlash` y link
+  relativo `@astrojs/rss` lo convertía en `/quotes/#id/`.
+- **El CSP es un `<meta>` que genera Astro (`security.csp`)** con los hashes de los scripts.
+  Los `<script is:inline>` no los procesa Astro: `astro.config.mjs` los lee de `src/**/*.astro`
+  y los suma a mano. Si un inline lleva `{expr}`, el hash calculado del fuente no coincide.
+- **`SITE_URL` es obligatorio al buildear la imagen**: el Dockerfile falla si viene vacío.
+  `npm run build` local sigue con el default `http://localhost:4321`.
 - **`/quotes/` es multicol (`columns-2`), no grid.** Ahí el margen inferior del último
   elemento de una columna se arrastra al tope de la siguiente y la desalinea, así que el
   separador de `.quote` es `pb-10` y no `mb-10`. Vale para cualquier hijo que se agregue a
@@ -200,7 +210,8 @@ corresponde.
   salta de `h1` a `h3`.
 - El **color de la barra del browser** vive en `THEME_COLOR` (`src/config.ts`) y viaja al
   cliente en los `data-light` / `data-dark` del `<meta name="theme-color">`. El toggle lee de
-  ahí: no hardcodear los hex en el script, se desincronizan.
+  ahí: no hardcodear los hex en el script. `src/lib/theme.test.ts` falla si difieren del
+  `--color-paper` de `theme.css` (el CSS está en oklch, no se puede leer desde TS).
 - `dist/` local se desactualiza si corres `check` pero no `build`. Al comparar HTML servido
   contra `dist/`, buildear primero.
 

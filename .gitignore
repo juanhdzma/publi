@@ -21,3 +21,6 @@ npm-debug.log*
 
 # pendiente, no se publica
 Literatura/
+
+# demo video output (see README)
+brag-output/

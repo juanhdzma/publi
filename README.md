@@ -1,236 +1,220 @@
+<div align="center">
+
+<img src="public/favicon.svg" width="72" alt="">
+
 # Publi
 
-Sitio estático de resúmenes de libros, ensayos y citas. **Publicar = agregar un `.md` y
-pushear.** Sin CMS, sin base de datos, sin panel de admin: el contenido vive versionado en git.
+**A static site for book summaries, essays and quotes.**
 
-Astro 7 + Tailwind v4 → HTML estático servido por nginx en un container.
+<img src="https://cdn.simpleicons.org/astro" height="14" alt=""> Astro &nbsp;·&nbsp; <img src="https://cdn.simpleicons.org/tailwindcss" height="14" alt=""> Tailwind CSS &nbsp;·&nbsp; <img src="https://cdn.simpleicons.org/typescript" height="14" alt=""> TypeScript &nbsp;·&nbsp; <img src="https://cdn.simpleicons.org/nginx" height="14" alt=""> nginx &nbsp;·&nbsp; <img src="https://cdn.simpleicons.org/docker" height="14" alt=""> Docker
 
----
+[Features](#features) · [Docs](docs/ARCHITECTURE.md) · [License](LICENSE)
 
-## Publicar
+</div>
 
-Un archivo markdown en la carpeta que corresponda. El nombre del archivo es la URL.
+**The problem:** a reading blog usually drags a CMS, a database and an admin panel along just to show a few pages of text, and each of them needs upkeep.
 
-**Hay plantillas listas en `src/content/_templates/`** — `libro.md`, `ensayo.md` y `cita.yml`,
-con todos los campos y un comentario en cada uno. Copiar la que toque a su carpeta, borrar
-los comentarios y escribir. Astro ignora todo lo que empieza con `_`, así que las plantillas
-no se publican.
+**What Publi does:** content is plain markdown versioned in git. Astro validates every file against a schema at build time and renders static HTML, which nginx serves from a container. Publishing is adding a `.md` file and pushing to `main`.
+
+The site UI and all content are in Spanish.
+
+<!-- demo-video:start -->
+<!-- Pending: run /brag-slim, drag brag-output/brag.mp4 (<10 MB) into a GitHub issue comment,
+     paste the user-attachments URL on its own line here, then remove this comment. -->
+<!-- demo-video:end -->
+
+![Home](docs/img/home.png)
+
+[Features](#features) · [How do I…](#how-do-i) · [Running](#running) · [Configuration](#configuration) · [Documentation](#documentation)
+
+Screenshots use mock content.
+
+## Features
+
+**Home**
+
+- Counters for books, essays and categories
+- The most recent entries across both kinds
+- Category chips linking to their static pages
+
+<table><tr>
+<td width="74%"><img src="docs/img/home.png" alt="Home, desktop"></td>
+<td><img src="docs/img/home-mobile.png" alt="Home, mobile"></td>
+</tr></table>
+
+**Entry**
+
+- Featured quote, body, footnotes and a quotes section
+- Local images optimized by Astro
+- References list at the end
+
+![Entry](docs/img/entry.png)
+
+**Categories**
+
+- Every tag has a page at `/tags/<slug>/`, no JavaScript filter
+- Tags on standalone quotes count too
+- Slugs normalize accents (`biología` becomes `biologia`)
+
+![Categories](docs/img/tags.png)
+
+Also: `/quotes/` (every published quote), `/rss.xml` (entries and standalone quotes), `/sitemap-index.xml`, `/robots.txt`, a dark mode toggle and a 404 page.
+
+## How do I…
+
+### Publish a book or an essay
+
+Copy a template from `src/content/_templates/` to the right folder and fill it in. The file name is the URL slug.
 
 ```sh
 cp src/content/_templates/libro.md src/content/books/sapiens.md
+cp src/content/_templates/ensayo.md src/content/essays/my-essay.md
 ```
 
-### Libro → `src/content/books/<slug>.md`
+Books go in `src/content/books/<slug>.md` and essays in `src/content/essays/<slug>.md`. Anything under `_templates/` is ignored by Astro, so templates are never published. Push to `main` to deploy.
+
+Book frontmatter:
 
 ```markdown
 ---
 title: "Sapiens"
 author: "Yuval Noah Harari"
-summary: "Una línea, aparece en los listados."
+summary: "One line, shown in listings and in the RSS feed."
 publishedAt: 2026-07-30
-rating: 4               # opcional, 1-5
-tags: ["historia"]      # opcional
-draft: false            # opcional, default false
+rating: 4               # optional, integer 1-5
+tags: ["historia"]      # optional
+draft: false            # optional, default false
+quotes: []              # optional, see "Add quotes to an entry"
+references: []          # optional, see "Add references"
 ---
 
-El resumen en markdown.
+The summary, in markdown.
 ```
 
-### Ensayo → `src/content/essays/<slug>.md`
+Rules enforced by the schema in `src/lib/schemas.ts`:
 
-Mismos campos, sin `author` ni `rating`.
+- Required for a book: `title`, `author`, `summary`, `publishedAt`. Strings are trimmed and cannot be empty.
+- An essay takes the same fields without `author` and `rating`. Its quotes are attributed to the site author (`SITE.author` in `src/config.ts`).
+- `rating` is an integer from 1 to `MAX_RATING` (5).
+- `tags` are normalized: accents and case are folded, duplicates are removed, and a tag with no letters or digits fails the build.
+- A missing or invalid field fails the build with exit code 1, naming the file and the field, so a malformed `.md` never reaches production.
+- `draft: true` removes the entry from listings, routes, tag pages, the feed and `/quotes/`.
+- A `publishedAt` in the future keeps the entry unpublished until that day. The comparison is by UTC date and today counts as published. The date only takes effect at build time, so the site must be rebuilt (push, or re-run the workflow) on or after that day.
+- Lists sort newest first, then by title, then by slug.
 
-### Cita suelta → `src/content/quotes.yml`
+### Add images to an entry
 
-Para frases que no vienen de ningún libro ni ensayo del sitio. Aparecen en `/quotes/` junto
-a las demás.
+Use a local image next to the markdown file. Give the entry its own folder, `src/content/books/<slug>/index.md`, and put the image beside it:
 
-```yaml
-- id: dijkstra-simplicidad          # único dentro del archivo
-  text: "La simplicidad es un prerrequisito de la confiabilidad."
-  author: "Edsger W. Dijkstra"      # opcional; sin author se muestra "Desconocido"
-  source: "EWD498"                  # opcional, la obra
-  url: "https://..."                # opcional, vuelve la fuente un link externo
-  publishedAt: 2026-07-31
-  tags: ["software"]                # opcional
+```markdown
+![Alt text is required](./cover.png)
 ```
 
-Los `tags` de una cita cuentan igual que los de una entrada: aparecen como chips en
-`/quotes/`, suman en `/tags/` y la cita se lista en la página de cada categoría. Un tag que
-solo existe en citas igual tiene su página.
+Astro optimizes the image at build time. External image URLs are not supported.
 
-### Red de seguridad
+### Add quotes to an entry
 
-Si a un archivo le falta un campo requerido **el build falla** nombrando el archivo y el
-campo, con exit code 1. Un `.md` mal formado no llega a producción.
-
-`draft: true` lo excluye de listados, rutas, filtros y de la página de citas.
-
----
-
-## Citas y referencias
-
-Tres mecanismos dentro de una entrada, combinables entre sí.
-
-**1. Citas de la entrada** — lista en el frontmatter. La marcada `featured: true` se
-renderiza grande entre el header y el cuerpo; el resto va en una sección al final. Todas
-aparecen además en `/quotes/`.
+A `quotes` list in the frontmatter of a book or essay. Every quote also appears in `/quotes/`.
 
 ```yaml
 quotes:
-  - text: "La cita que va grande arriba."
-    page: "cap. 2"        # opcional
-    featured: true        # opcional, una por entrada
-  - text: "Otra cita."
-    source: "Otro autor"  # opcional; por defecto es el autor del libro
-  - text: "Una cita de autor desconocido."
-    source: null          # se muestra como "Desconocido"
-  - text: "Una cita que queda solo en la entrada."
-    publish: false        # opcional, default true; en false no sale en /quotes/
+  - text: "The quote shown large above the body."
+    page: "cap. 2"        # optional
+    featured: true        # optional, one per entry
+  - text: "Another quote."
+    source: "Other author"  # optional; defaults to the entry author
+  - text: "A quote from an unknown author."
+    source: null          # shown as "Desconocido"
+  - text: "A quote that stays only in the entry."
+    publish: false        # optional, default true; false keeps it out of /quotes/
 ```
 
-`source` solo hace falta cuando la frase no es del autor de la entrada — por ejemplo si en
-un ensayo tuyo citas a otra persona. Con `source: null` la atribución es `Desconocido`
-(la constante `UNKNOWN_AUTHOR` de `src/config.ts`); ausente, hereda el autor de la entrada.
-`publish: false` deja la cita visible en su entrada pero fuera de `/quotes/`.
+- `featured: true` renders the quote large between the header and the body. Mark one per entry; the rest go in a section at the end.
+- `source` is who said the phrase. It is only needed when the phrase is not from the entry author, for example a third party quoted in your own essay.
+- `source` omitted means the quote inherits the entry author (the site author in an essay). `source: null` means unknown author and renders as `Desconocido`. The code compares against `undefined`, so the two cases are different.
+- The attribution line is shown only when `source` is set (`showAttribution`); an inherited author is not repeated under the quote.
+- The text `Desconocido` lives in one constant, `UNKNOWN_AUTHOR` in `src/config.ts`.
+- `publish: false` leaves the quote visible in its entry but out of `/quotes/`.
+- A quote inherits the tags and publish date of its entry.
+- Blockquotes in the body are plain markdown and never enter `/quotes/`.
 
-**2. Cita en el cuerpo** — blockquote de markdown. El `<cite>` es opcional y agrega el guión
-solo.
+Two other ways to quote inside the body:
 
 ```markdown
-> El texto citado.
+> The quoted text.
 >
-> <cite>Autor, Obra</cite>
+> <cite>Author, Work</cite>
+
+A claim that needs nuance.[^1]
+
+[^1]: The nuance.
 ```
 
-**3. Notas al pie** — sintaxis GFM, se numeran y enlazan solas.
+The `<cite>` is optional and adds the dash itself. Footnotes use GFM syntax and number and link themselves.
 
-```markdown
-Una afirmación que necesita matiz.[^1]
+### Add references
 
-[^1]: El matiz.
-```
-
-**Referencias** — lista de fuentes al final de la entrada. Solo `title` es obligatorio.
+A `references` list at the end of the entry. Only `title` is required.
 
 ```yaml
 references:
   - title: "Thinking, Fast and Slow"
-    author: "Daniel Kahneman"
-    year: "2011"
-    url: "https://..."       # opcional, vuelve el título un link
-    note: "Por qué importa"  # opcional
+    author: "Daniel Kahneman"   # optional
+    year: "2011"                # optional
+    url: "https://..."          # optional, http or https; makes the title a link
+    note: "Why it matters"      # optional
 ```
 
----
+### Add a standalone quote
 
-## Desarrollo
+For phrases that do not come from any entry on the site. Add an item to `src/content/quotes.yml` (template: `src/content/_templates/cita.yml`). It appears in `/quotes/` and on the page of each of its tags.
 
-Requiere **Node 22.23+**.
-
-```sh
-npm install
-npm run dev      # localhost:4321
-npm run build    # → dist/
-npm run check    # astro check (tipos)
-npm test         # node --test sobre src/lib
-npm run preview
+```yaml
+- id: dijkstra-simplicidad          # required, unique within the file
+  text: "Simplicity is prerequisite for reliability."
+  author: "Edsger W. Dijkstra"      # optional; absent or null shows "Desconocido"
+  work: "EWD498"                    # optional, the work it comes from
+  url: "https://..."                # optional, makes the work an external link
+  publishedAt: 2026-07-31           # required
+  tags: ["software"]                # optional
+  draft: false                      # optional, default false
 ```
 
-Para verificar contra nginx, ver el `docker build` / `docker run` de la sección Deploy.
+In `quotes.yml` the field is `work` (the work it comes from). In an entry's frontmatter the field is `source` (who said it). They are different on purpose.
 
----
+Published standalone quotes are also in the RSS feed, linking to `/quotes/#<id>`. A tag that exists only on quotes still gets its own page.
 
-## Íconos y tipografía
+## Running
 
-`public/favicon.svg` es el logo; `favicon.ico`, `apple-touch-icon.png` (180×180, sin alpha) y
-`og.png` (1200×630, la imagen al compartir el link) se hacen a mano a partir de él.
+| I want to… | Run |
+|---|---|
+| Try it | `docker build -t publi --build-arg SITE_URL=http://localhost:8002 . && docker run -d -p 8002:80 publi` |
+| Work on the site | `npm install && npm run dev` (Node 22.23.4 or later; http://localhost:4321) |
+| Check types and run tests | `npm run check && npm test` |
+| Deploy | Push to `main`; details in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 
-Dos familias self-hosted vía `@fontsource-variable`, variantes `wght`: **Crimson Pro**
-(títulos y citas) e **Inter** (cuerpo y navegación). `src/styles/fonts.css` es el CSS de fontsource
-recortado a `latin` y `latin-ext`.
+## Configuration
 
----
+There is no `.env` file. The only variable is `SITE_URL`.
 
-## Estilos
-
-Todo el estilo vive en `src/styles/global.css`, bajo `@layer components`. Las páginas
-componen layout (grid, gaps, márgenes) y usan esas clases; no llevan utilities de tipografía
-ni de color. Los colores son tokens en `@theme`: `ink`, `ink-muted`, `paper`, `line`,
-`accent`, cada uno con su variante `-dark`.
-
----
-
-## Rutas generadas aparte del contenido
-
-| Ruta                 | Qué es                                                          |
-| -------------------- | --------------------------------------------------------------- |
-| `/rss.xml`           | Feed de libros y ensayos, más nuevo primero                      |
-| `/robots.txt`        | Apunta al sitemap; la URL absoluta sale de `SITE_URL`             |
-| `/sitemap-index.xml` | Lo genera `@astrojs/sitemap`                                     |
-| `/404.html`          | Lo sirve nginx vía `error_page`                                  |
-
-Las tres primeras son endpoints (`src/pages/*.ts`), no archivos en `public/`: necesitan
-`Astro.site` para armar URLs absolutas y eso solo se conoce al buildear.
-
----
-
-## Deploy
-
-El flujo es commit directo a `main` — sin ramas ni PRs. Push a `main` → el Action corre
-`astro check` + `npm test`, buildea la imagen y la sube a
-`ghcr.io/juanhdzma/publi:latest` → Portainer hace pull.
-
-**Pushear es deployar.** No hay paso intermedio ni aprobación.
-
-```sh
-docker build -t publi --build-arg SITE_URL=https://tu-dominio .
-docker run -p 8002:80 publi
+```bash
+SITE_URL=https://example.com   # Absolute URL baked into og:image, canonical links, sitemap, RSS and robots.txt.
 ```
 
-`docker-compose.yml` es solo para el server: imagen de GHCR, sin puertos, Portainer solo hace
-pull.
+- `npm run dev` and `npm run build` fall back to `http://localhost:4321` when it is unset.
+- The Docker build fails when it is empty. Pass it with `--build-arg SITE_URL=...`.
+- In CI it comes from the GitHub repository variable `SITE_URL`.
 
-### Detrás de un reverse proxy
+Site name, author, locale and the unknown-author label live in `src/config.ts`; all UI strings live in `src/lib/copy.ts`.
 
-Nginx escucha en el **80** dentro del container, así que un proxy en la misma red de Docker
-apunta a `publi:80`. `docker-compose.yml` no publica puertos al host: el acceso es solo por
-la red de Docker.
+## Documentation
 
-El proxy tiene que compartir red con el container; si corre en otro stack, agregarle a este
-la red externa que use.
-
-### SITE_URL
-
-No afecta el ruteo: define las URLs absolutas que se hornean en el HTML al buildear
-(`og:image`, `<link rel="canonical">` y el sitemap). Sin ese valor el build usa
-`http://localhost:4321`.
-
-Para un sitio interno da igual. Solo importa si lo expones a internet y quieres que la
-preview al compartir el link cargue y que los buscadores lo indexen bien. En ese caso se
-configura en GitHub como **repository variable** (`Settings → Secrets and variables →
-Actions → Variables`), no como secret.
+| Doc | Read it when |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | You want to know how it works and why it's built this way |
+| [Deployment](docs/DEPLOYMENT.md) | You're running it on a server or upgrading |
+| [Development](docs/DEVELOPMENT.md) | You're changing code: setup, tests, conventions |
 
 ---
 
-## Estructura
-
-```
-src/
-├── content.config.ts    schemas de las 3 colecciones
-├── config.ts            sitio, rutas, autor desconocido, tema, constantes del home
-├── lib/                 content (queries) · items · home · kinds · tags · format · quotes · attribution · schemas, con sus tests
-├── content/             books/, essays/, quotes.yml, _templates/
-├── layouts/             BaseLayout (chrome) · ProseLayout (lectura)
-├── components/          tarjetas, filas, citas, chips, filtro
-├── pages/               home, [kind] (listado y entrada), tags, quotes, 404, rss, robots
-└── styles/global.css    el sistema de estilos completo
-public/                  favicon.svg y los íconos derivados
-docker/nginx.conf        server block, headers y cache
-```
-
----
-
-## Pendientes
-
-- TLS y exposición a internet del server casero. Mientras sea LAN no hace falta.
+AGPL-3.0 · [LICENSE](LICENSE)
