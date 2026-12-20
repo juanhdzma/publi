@@ -219,7 +219,7 @@ Actions → Variables`), no como secret.
 src/
 ├── content.config.ts    schemas de las 3 colecciones
 ├── config.ts            sitio, rutas, autor desconocido, tema, constantes del home
-├── lib/                 content (queries) · kinds · tags · format · quotes · attribution · schemas, con sus tests
+├── lib/                 content (queries) · items · home · kinds · tags · format · quotes · attribution · schemas, con sus tests
 ├── content/             books/, essays/, quotes.yml, _templates/
 ├── layouts/             BaseLayout (chrome) · ProseLayout (lectura)
 ├── components/          tarjetas, filas, citas, chips, filtro
