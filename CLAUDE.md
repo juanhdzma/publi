@@ -30,7 +30,7 @@ docker rm -f publi; docker build -t publi --build-arg SITE_URL=http://localhost:
 ```
 
 `docker-compose.yml` no publica puertos: en el server el acceso es por la red de Docker vía
-reverse proxy, contra `publi:80`. El `8002` solo existe en el `docker run` local; no hay
+Cloudflare Tunnel (`cloudflared`), contra `http://publi:80`. El `8002` solo existe en el `docker run` local; no hay
 override de Compose a propósito, para que ningún puerto pueda viajar al server.
 
 Los headers de seguridad y el cache viven a nivel `server` en `docker/nginx.conf`. Un `location`

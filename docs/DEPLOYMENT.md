@@ -32,7 +32,7 @@ services:
     restart: unless-stopped
 ```
 
-It publishes no ports on purpose. nginx listens on 80 inside the container, so a reverse proxy on the same Docker network points to `publi:80`. If the proxy runs in another stack, attach this service to the external network the proxy uses.
+It publishes no ports on purpose. nginx listens on 80 inside the container, so the Cloudflare Tunnel connector (`cloudflared`) on the same Docker network reaches it at `http://publi:80`. In the home server the stack joins only `public_network`, next to `cloudflared`.
 
 The image has a healthcheck that requests `http://127.0.0.1/` every 30 seconds.
 
