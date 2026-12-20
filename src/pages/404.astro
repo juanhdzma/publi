@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { COPY } from '../lib/copy';
 ---
 
-<BaseLayout title="404" description="Página no encontrada.">
+<BaseLayout title={COPY.notFound.title} description={COPY.notFound.description}>
   <header class="page-header">
-    <h1 class="page-title">404</h1>
-    <p class="page-intro">Esta página no existe.</p>
+    <h1 class="page-title">{COPY.notFound.title}</h1>
+    <p class="page-intro">{COPY.notFound.message}</p>
   </header>
 
-  <a href="/" class="section-link mt-6 inline-block">Volver al inicio</a>
+  <a href="/" class="section-link mt-6 inline-block">{COPY.notFound.backHome}</a>
 </BaseLayout>

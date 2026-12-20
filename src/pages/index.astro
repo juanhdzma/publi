@@ -3,7 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ContentCard from '../components/ContentCard.astro';
 import ContentRow from '../components/ContentRow.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import TagFilter from '../components/TagFilter.astro';
+import TagChips from '../components/TagChips.astro';
+import { COPY } from '../lib/copy';
 import { getHomeData } from '../lib/content';
 import { ROUTES, SITE } from '../config';
 
@@ -29,11 +30,11 @@ const { total, recent, topTags, columns, stats } = await getHomeData();
   </section>
 
   <section class="mt-10">
-    <SectionHeader title="Lo más reciente" />
+    <SectionHeader title={COPY.home.recent} />
 
     {
       total === 0 ? (
-        <p class="muted mt-4">Todavía no hay nada publicado.</p>
+        <p class="muted mt-4">{COPY.home.nothingYet}</p>
       ) : (
         <div class="mt-5 grid gap-4 sm:grid-cols-2">
           {recent.map((item) => (
@@ -45,33 +46,31 @@ const { total, recent, topTags, columns, stats } = await getHomeData();
   </section>
 
   <section class="mt-14">
-    <SectionHeader title="Todo el archivo" href={ROUTES.tags} linkLabel="Ver categorías" />
+    <SectionHeader title={COPY.home.archive} href={ROUTES.tags} linkLabel={COPY.home.seeTags} />
 
     {
-      total > 0 && (
+      topTags.length > 0 && (
         <div class="mt-5">
-          <TagFilter tags={topTags} total={total} />
+          <TagChips tags={topTags} label={COPY.home.tagsNavLabel} />
         </div>
       )
     }
 
     <div class="mt-8 grid gap-x-10 gap-y-12 sm:grid-cols-2">
       {
-        columns.map(({ title, href, items, message }) => (
+        columns.map(({ title, href, items, empty }) => (
           <div>
             <h3 class="section-header section-title-sub">
               <a href={href} class="hover-accent">{title}</a>
             </h3>
 
-            <ul class="mt-1" data-filterable>
+            <ul class="mt-1">
               {items.map((item) => (
                 <ContentRow item={item} level={4} />
               ))}
             </ul>
 
-            <p class="muted mt-4" data-empty hidden={items.length > 0}>
-              {message}
-            </p>
+            {items.length === 0 && <p class="muted mt-4">{empty}</p>}
           </div>
         ))
       }

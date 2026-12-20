@@ -2,6 +2,7 @@
 import Rating from './Rating.astro';
 import TagList from './TagList.astro';
 import type { ContentItem } from '../lib/content';
+import { COPY } from '../lib/copy';
 import { formatDate, isoDate } from '../lib/format';
 import { KINDS } from '../lib/kinds';
 
@@ -22,7 +23,7 @@ const Heading = `h${level}` as const;
     {showKind && <span class="meta-kind">{KINDS[item.kind].label}</span>}
     <time datetime={isoDate(item.publishedAt)}>{formatDate(item.publishedAt)}</time>
     <span aria-hidden="true">·</span>
-    <span>{item.readingMinutes} min</span>
+    <span>{item.readingMinutes} {COPY.entry.minutes}</span>
   </div>
 
   <Heading class="entry-title">

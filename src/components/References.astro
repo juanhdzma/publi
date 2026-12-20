@@ -1,4 +1,5 @@
 ---
+import { COPY } from '../lib/copy';
 import type { Reference } from '../lib/schemas';
 
 type Props = {
@@ -11,7 +12,7 @@ const { references } = Astro.props;
 {
   references.length > 0 && (
     <section class="aside-section">
-      <h2 class="aside-title">Referencias</h2>
+      <h2 class="aside-title">{COPY.references.title}</h2>
 
       <ol class="ref-list">
         {references.map((ref, i) => (

@@ -52,3 +52,12 @@ Texto normal. Una afirmación que necesita matiz.[^1]
 ## Otra sección
 
 El `<cite>` es opcional y le agrega el guión solo.
+
+<!--
+Imágenes: locales, junto al .md. Para una con carpeta propia usa
+src/content/books/<slug>/index.md y guarda la imagen al lado:
+
+![Texto alternativo obligatorio](./portada.png)
+
+Astro las optimiza solas. No uses URLs externas.
+-->

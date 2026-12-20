@@ -8,11 +8,7 @@ export function buildHomeData<I extends { kind: Kind }>(items: I[], tags: TagSum
     title: KINDS[kind].plural,
     href: kindPath(kind),
     empty: KINDS[kind].empty,
-    emptyFiltered: KINDS[kind].emptyFiltered,
     items: items.filter((item) => item.kind === kind),
-  })).map((column) => ({
-    ...column,
-    message: column.items.length === 0 ? column.empty : column.emptyFiltered,
   }));
 
   const stats = [
@@ -31,8 +27,7 @@ export function buildHomeData<I extends { kind: Kind }>(items: I[], tags: TagSum
   return {
     total: items.length,
     recent: items.slice(0, HOME_RECENT_COUNT),
-    /* El filtro solo esconde entradas: un tag que solo existe por citas sueltas
-       daría un chip que no hace nada. */
+    /* El chip lleva el conteo de entradas: un tag solo de citas mostraría 0. */
     topTags: tags.filter((tag) => tag.entries > 0).slice(0, HOME_TOP_TAGS),
     columns,
     stats,

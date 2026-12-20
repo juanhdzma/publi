@@ -5,7 +5,6 @@ export const KINDS = {
     description: 'Resúmenes de libros.',
     intro: 'Resúmenes de lo que voy leyendo.',
     empty: 'Todavía no hay libros.',
-    emptyFiltered: 'Nada en libros con este filtro.',
   },
   essays: {
     label: 'Ensayo',
@@ -13,7 +12,6 @@ export const KINDS = {
     description: 'Ensayos.',
     intro: 'Textos propios, cuando tengo algo que decir.',
     empty: 'Todavía no hay ensayos.',
-    emptyFiltered: 'Nada en ensayos con este filtro.',
   },
 } as const;
 

@@ -13,7 +13,7 @@ const locator = [quote.origin, quote.page].filter(Boolean).join(', ');
 const linked = Boolean(quote.originHref);
 ---
 
-<figure class="quote">
+<figure class="quote" id={quote.id}>
   <blockquote class="quote-text">{quote.text}</blockquote>
 
   <figcaption class="quote-caption">

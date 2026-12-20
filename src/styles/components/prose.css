@@ -27,6 +27,23 @@
     content: '— ';
   }
 
+  /* Imágenes locales: `![alt](./foto.png)`. Astro las optimiza y les pone width/height. */
+  .prose-publi img {
+    @apply mx-auto my-8 h-auto max-w-full rounded-md;
+  }
+
+  .prose-publi figure {
+    @apply my-8;
+  }
+
+  .prose-publi figure img {
+    @apply my-0;
+  }
+
+  .prose-publi figcaption {
+    @apply mt-3 text-center text-sm text-ink-muted dark:text-ink-muted-dark;
+  }
+
   /* Footnotes de GFM: `texto[^1]` + `[^1]: la nota`. */
   .prose-publi .footnotes {
     @apply mt-14 border-t border-line pt-6 text-base dark:border-line-dark;

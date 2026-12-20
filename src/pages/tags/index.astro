@@ -2,20 +2,21 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContentRow from '../../components/ContentRow.astro';
 import { getAllTags } from '../../lib/content';
+import { COPY } from '../../lib/copy';
 import { countLabel, seeQuotesLabel } from '../../lib/format';
 import { tagPath, tagTotal, tagsIntro, withWeights } from '../../lib/tags';
 
 const tags = withWeights(await getAllTags());
 ---
 
-<BaseLayout title="Categorías" description="Todas las categorías del sitio.">
+<BaseLayout title={COPY.tags.title} description={COPY.tags.description}>
   <header class="page-header">
-    <h1 class="page-title">Categorías</h1>
+    <h1 class="page-title">{COPY.tags.title}</h1>
 
     <p class="page-intro">{tagsIntro(tags.length)}</p>
   </header>
 
-  <nav class="tag-cloud mt-12" aria-label="Índice de categorías">
+  <nav class="tag-cloud mt-12" aria-label={COPY.tags.indexNavLabel}>
     {
       tags.map((tag) => (
         <a href={`#${tag.slug}`} class="cloud-tag" style={`--weight:${tag.weight}`}>

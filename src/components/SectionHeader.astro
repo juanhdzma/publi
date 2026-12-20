@@ -1,11 +1,13 @@
 ---
+import { COPY } from '../lib/copy';
+
 type Props = {
   title: string;
   href?: string;
   linkLabel?: string;
 };
 
-const { title, href, linkLabel = 'Ver todas' } = Astro.props;
+const { title, href, linkLabel = COPY.sectionHeader.seeAll } = Astro.props;
 ---
 
 <div class="section-header">

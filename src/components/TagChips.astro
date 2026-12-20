@@ -1,0 +1,25 @@
+---
+import { tagPath, type TagSummary } from '../lib/tags';
+
+type Props = {
+  tags: TagSummary[];
+  label: string;
+};
+
+const { tags, label } = Astro.props;
+---
+
+<nav aria-label={label}>
+  <ul class="flex flex-wrap items-center gap-2">
+    {
+      tags.map((tag) => (
+        <li>
+          <a href={tagPath(tag.slug)} class="chip chip-md">
+            {tag.name}
+            <span class="chip-count">{tag.entries}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

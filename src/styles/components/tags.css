@@ -46,7 +46,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     Chips: navegables (tag) y de filtro (botón con estado).
+     Chips de categoría: links a /tags/<slug>/.
      --------------------------------------------------------------------- */
   .chip {
     @apply inline-flex items-baseline gap-1.5 rounded-full border border-line text-ink-muted transition-colors;
@@ -60,16 +60,6 @@
 
   .chip-md {
     @apply px-2.5 py-1 text-sm;
-  }
-
-  /* Un chip que además es botón de filtro: mismo chip, con estado. */
-  button.chip {
-    @apply cursor-pointer;
-  }
-
-  .chip[aria-pressed='true'] {
-    @apply border-accent bg-accent text-paper hover:text-paper;
-    @apply dark:border-accent-dark dark:bg-accent-dark dark:text-paper-dark dark:hover:text-paper-dark;
   }
 
   .chip-count {

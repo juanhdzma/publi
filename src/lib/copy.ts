@@ -1,0 +1,50 @@
+export const COPY = {
+  layout: {
+    skipLink: 'Saltar al contenido',
+    navLabel: 'Principal',
+    navQuotes: 'Citas',
+    navTags: 'Categorías',
+    logoAlt: (siteTitle: string) => `Logo de ${siteTitle}`,
+  },
+  themeToggle: { label: 'Modo oscuro' },
+  rating: { label: (value: number, max: number) => `${value} de ${max}` },
+  entry: { minutes: 'min' },
+  prose: {
+    readingTime: 'min de lectura',
+    backToList: 'Ver todos los',
+    backNavLabel: 'Volver al listado',
+  },
+  sectionHeader: { seeAll: 'Ver todas' },
+  quoteList: { title: 'Citas', seeAll: 'Ver todas las citas del sitio' },
+  references: { title: 'Referencias' },
+  home: {
+    recent: 'Lo más reciente',
+    archive: 'Todo el archivo',
+    seeTags: 'Ver categorías',
+    nothingYet: 'Todavía no hay nada publicado.',
+    tagsNavLabel: 'Categorías del archivo',
+  },
+  quotes: {
+    title: 'Citas',
+    description: 'Frases que fui juntando, de los libros y ensayos del sitio y de por ahí.',
+  },
+  tags: {
+    title: 'Categorías',
+    description: 'Todas las categorías del sitio.',
+    indexNavLabel: 'Índice de categorías',
+  },
+  tag: {
+    back: 'Categorías',
+    empty: 'Nada en esta categoría.',
+    entries: 'Entradas',
+    quotes: 'Citas',
+    seeAll: 'Ver todas',
+    description: (counts: string, name: string) => `${counts} en la categoría ${name}.`,
+  },
+  notFound: {
+    title: '404',
+    description: 'Página no encontrada.',
+    message: 'Esta página no existe.',
+    backHome: 'Volver al inicio',
+  },
+} as const;

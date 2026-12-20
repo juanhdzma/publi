@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { ROUTES, SITE, THEME_COLOR } from '../config';
+import { COPY } from '../lib/copy';
 import { KIND_KEYS, KINDS, kindPath } from '../lib/kinds';
 
 /* Solo los subsets latin en peso normal: son los únicos que un lector en
@@ -35,8 +36,8 @@ const feed = new URL('/rss.xml', base);
 
 const nav = [
   ...KIND_KEYS.map((kind) => ({ href: kindPath(kind), label: KINDS[kind].plural })),
-  { href: ROUTES.quotes, label: 'Citas' },
-  { href: ROUTES.tags, label: 'Categorías' },
+  { href: ROUTES.quotes, label: COPY.layout.navQuotes },
+  { href: ROUTES.tags, label: COPY.layout.navTags },
 ];
 
 const path = Astro.url.pathname;
@@ -84,7 +85,7 @@ const path = Astro.url.pathname;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`Logo de ${SITE.title}`} />
+    <meta property="og:image:alt" content={COPY.layout.logoAlt(SITE.title)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
 
@@ -108,7 +109,7 @@ const path = Astro.url.pathname;
   </head>
 
   <body class="flex min-h-full flex-col">
-    <a href="#main" class="skip-link">Saltar al contenido</a>
+    <a href="#main" class="skip-link">{COPY.layout.skipLink}</a>
 
     <header class="site-header">
       <div class="page-container site-header-inner">
@@ -117,7 +118,7 @@ const path = Astro.url.pathname;
           {SITE.title}
         </a>
 
-        <nav class="site-nav" aria-label="Principal">
+        <nav class="site-nav" aria-label={COPY.layout.navLabel}>
           {
             nav.map(({ href, label }) => (
               <a

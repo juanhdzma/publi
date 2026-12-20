@@ -1,5 +1,6 @@
 ---
 import { ROUTES } from '../config';
+import { COPY } from '../lib/copy';
 import type { Quote } from '../lib/quotes';
 
 type Props = {
@@ -12,19 +13,21 @@ const { quotes } = Astro.props;
 {
   quotes.length > 0 && (
     <section class="aside-section">
-      <h2 class="aside-title">Citas</h2>
+      <h2 class="aside-title">{COPY.quoteList.title}</h2>
 
       <ul class="mt-5 space-y-6">
         {quotes.map((quote) => (
           <li class="quote-item">
             <blockquote class="quote-item-text">{quote.text}</blockquote>
 
+            {quote.showAttribution && <cite class="quote-item-cite">{quote.attribution}</cite>}
+
             {quote.page && <p class="quote-item-page">{quote.page}</p>}
           </li>
         ))}
       </ul>
 
-      <a href={ROUTES.quotes} class="section-link mt-6 inline-block">Ver todas las citas del sitio</a>
+      <a href={ROUTES.quotes} class="section-link mt-6 inline-block">{COPY.quoteList.seeAll}</a>
     </section>
   )
 }

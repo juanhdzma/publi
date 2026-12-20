@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import QuoteCard from '../../components/QuoteCard.astro';
+import { COPY } from '../../lib/copy';
 import { getAllQuotes, getQuoteStats } from '../../lib/content';
 
 const quotes = await getAllQuotes();
@@ -8,11 +9,11 @@ const { summary } = await getQuoteStats();
 ---
 
 <BaseLayout
-  title="Citas"
-  description="Frases que fui juntando, de los libros y ensayos del sitio y de por ahí."
+  title={COPY.quotes.title}
+  description={COPY.quotes.description}
 >
   <header class="page-header">
-    <h1 class="page-title">Citas</h1>
+    <h1 class="page-title">{COPY.quotes.title}</h1>
 
     <p class="page-intro">{summary}</p>
   </header>

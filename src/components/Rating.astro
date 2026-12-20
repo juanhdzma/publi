@@ -1,5 +1,6 @@
 ---
 import { MAX_RATING } from '../config';
+import { COPY } from '../lib/copy';
 
 type Props = {
   value: number;
@@ -12,7 +13,7 @@ const { value, max = MAX_RATING } = Astro.props;
 <span
   class="rating"
   role="img"
-  aria-label={`${value} de ${max}`}
+  aria-label={COPY.rating.label(value, max)}
 >
   {
     Array.from({ length: max }, (_, i) => (

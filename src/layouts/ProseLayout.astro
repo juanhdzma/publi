@@ -5,6 +5,7 @@ import TagList from '../components/TagList.astro';
 import PullQuote from '../components/PullQuote.astro';
 import References from '../components/References.astro';
 import QuoteList from '../components/QuoteList.astro';
+import { COPY } from '../lib/copy';
 import { formatDate, isoDate } from '../lib/format';
 import { KINDS, kindPath, type Kind } from '../lib/kinds';
 import type { Quote } from '../lib/quotes';
@@ -56,7 +57,7 @@ const {
       <div class="meta-row">
         <time datetime={isoDate(publishedAt)}>{formatDate(publishedAt)}</time>
         <span aria-hidden="true">·</span>
-        <span>{readingMinutes} min de lectura</span>
+        <span>{readingMinutes} {COPY.prose.readingTime}</span>
       </div>
 
       <h1 class="page-title mt-3">{title}</h1>
@@ -96,9 +97,9 @@ const {
     <References references={references} />
   </article>
 
-  <nav class="measure aside-section" aria-label="Volver al listado">
+  <nav class="measure aside-section" aria-label={COPY.prose.backNavLabel}>
     <a href={kindPath(kind)} class="section-link">
-      <span aria-hidden="true">←</span> Ver todos los {KINDS[kind].plural.toLowerCase()}
+      <span aria-hidden="true">←</span> {COPY.prose.backToList} {KINDS[kind].plural.toLowerCase()}
     </a>
   </nav>
 </BaseLayout>

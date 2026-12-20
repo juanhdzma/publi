@@ -1,6 +1,5 @@
 import { readingMinutes } from './format.ts';
 import { kindPath, type Kind } from './kinds.ts';
-import { slugifyTag } from './tags.ts';
 import { entryQuote, type Quote } from './quotes.ts';
 import type { EntryData, Reference } from './schemas.ts';
 
@@ -14,7 +13,6 @@ export type ContentItem<E = unknown> = {
   summary: string;
   publishedAt: Date;
   tags: string[];
-  tagSlugs: string[];
   readingMinutes: number;
   quotes: Quote[];
   featuredQuote?: Quote;
@@ -55,7 +53,6 @@ export function toContentItem<E extends EntryLike>(kind: Kind, entry: E): Conten
     summary: data.summary,
     publishedAt: data.publishedAt,
     tags: data.tags,
-    tagSlugs: data.tags.map(slugifyTag),
     readingMinutes: readingMinutes(entry.body),
     quotes,
     featuredQuote,

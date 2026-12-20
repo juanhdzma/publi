@@ -9,6 +9,10 @@
     @apply relative break-inside-avoid border-t-2 border-ink/10 pt-5 pb-10 dark:border-ink-dark/15;
   }
 
+  .quote {
+    scroll-margin-top: var(--header-offset);
+  }
+
   .quote-text {
     @apply font-serif text-xl leading-snug text-pretty;
   }
@@ -50,6 +54,10 @@
 
   .quote-item-text {
     @apply font-serif leading-snug text-pretty;
+  }
+
+  .quote-item-cite {
+    @apply mt-1.5 block text-sm not-italic text-ink-muted dark:text-ink-muted-dark;
   }
 
   .quote-item-page {
