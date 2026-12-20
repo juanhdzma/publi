@@ -1,21 +1,23 @@
 ---
+import { MAX_RATING } from '../config';
+
 type Props = {
   value: number;
   max?: number;
 };
 
-const { value, max = 5 } = Astro.props;
+const { value, max = MAX_RATING } = Astro.props;
 ---
 
 <span
-  class="inline-flex gap-px align-middle text-accent dark:text-accent-dark"
+  class="rating"
   role="img"
   aria-label={`${value} de ${max}`}
 >
   {
     Array.from({ length: max }, (_, i) => (
       <svg
-        class={`size-3.5 ${i < value ? 'fill-current' : 'fill-current opacity-20'}`}
+        class:list={['rating-star', i >= value && 'rating-star-off']}
         viewBox="0 0 20 20"
         aria-hidden="true"
       >

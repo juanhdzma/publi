@@ -4,30 +4,10 @@ import ContentCard from '../components/ContentCard.astro';
 import ContentRow from '../components/ContentRow.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import TagFilter from '../components/TagFilter.astro';
-import { getAllPublished, getPublished, getAllTags, KIND_PATH } from '../lib/content';
-import { SITE } from '../config';
+import { getHomeData } from '../lib/content';
+import { ROUTES, SITE } from '../config';
 
-const [all, books, essays, tags] = await Promise.all([
-  getAllPublished(),
-  getPublished('books'),
-  getPublished('essays'),
-  getAllTags(),
-]);
-
-/* El filtro solo esconde entradas, así que un tag que solo existe por citas
-   sueltas daría un chip que no hace nada. */
-const topTags = tags.filter((tag) => tag.entries > 0).slice(0, 8);
-
-const columns = [
-  { kind: 'books' as const, title: 'Libros', items: books },
-  { kind: 'essays' as const, title: 'Ensayos', items: essays },
-];
-
-const stats = [
-  { href: '/books/', count: books.length, label: 'libros' },
-  { href: '/essays/', count: essays.length, label: 'ensayos' },
-  { href: '/tags/', count: tags.length, label: 'categorías' },
-];
+const { total, recent, topTags, columns, stats } = await getHomeData();
 ---
 
 <BaseLayout>
@@ -52,11 +32,11 @@ const stats = [
     <SectionHeader title="Lo más reciente" />
 
     {
-      all.length === 0 ? (
-        <p class="empty-note mt-4">Todavía no hay nada publicado.</p>
+      total === 0 ? (
+        <p class="muted mt-4">Todavía no hay nada publicado.</p>
       ) : (
         <div class="mt-5 grid gap-4 sm:grid-cols-2">
-          {all.slice(0, 4).map((item) => (
+          {recent.map((item) => (
             <ContentCard item={item} showKind />
           ))}
         </div>
@@ -65,22 +45,22 @@ const stats = [
   </section>
 
   <section class="mt-14">
-    <SectionHeader title="Todo el archivo" href="/tags/" linkLabel="Ver categorías" />
+    <SectionHeader title="Todo el archivo" href={ROUTES.tags} linkLabel="Ver categorías" />
 
     {
-      all.length > 0 && (
+      total > 0 && (
         <div class="mt-5">
-          <TagFilter tags={topTags} total={all.length} />
+          <TagFilter tags={topTags} total={total} />
         </div>
       )
     }
 
     <div class="mt-8 grid gap-x-10 gap-y-12 sm:grid-cols-2">
       {
-        columns.map(({ kind, title, items }) => (
+        columns.map(({ title, href, items, empty, emptyFiltered }) => (
           <div>
             <h3 class="section-header section-title-sub">
-              <a href={`${KIND_PATH[kind]}/`} class="hover-accent">{title}</a>
+              <a href={href} class="hover-accent">{title}</a>
             </h3>
 
             <ul class="mt-1" data-filterable>
@@ -89,10 +69,8 @@ const stats = [
               ))}
             </ul>
 
-            <p class="empty-note mt-4" data-empty hidden={items.length > 0}>
-              {items.length === 0
-                ? `Todavía no hay ${title.toLowerCase()}.`
-                : `Nada en ${title.toLowerCase()} con este filtro.`}
+            <p class="muted mt-4" data-empty hidden={items.length > 0}>
+              {items.length === 0 ? empty : emptyFiltered}
             </p>
           </div>
         ))

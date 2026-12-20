@@ -1,5 +1,5 @@
 ---
-import { type Quote } from '../lib/content';
+import type { Quote } from '../lib/quotes';
 
 type Props = {
   quotes: Quote[];
@@ -18,7 +18,7 @@ const { quotes } = Astro.props;
           <li class="quote-item">
             <blockquote class="quote-item-text">{quote.text}</blockquote>
 
-            {quote.page && <p class="muted mt-1.5 text-sm">{quote.page}</p>}
+            {quote.page && <p class="quote-item-page">{quote.page}</p>}
           </li>
         ))}
       </ul>

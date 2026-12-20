@@ -1,6 +1,7 @@
 ---
 import TagList from './TagList.astro';
-import { KIND_LABEL, type Quote } from '../lib/content';
+import { KINDS } from '../lib/kinds';
+import type { Quote } from '../lib/quotes';
 
 type Props = {
   quote: Quote;
@@ -26,7 +27,7 @@ const linked = Boolean(quote.originHref);
           class="quote-origin"
         >
           {quote.kind && (
-            <span class="quote-kind">{KIND_LABEL[quote.kind]}</span>
+            <span class="quote-kind">{KINDS[quote.kind].label}</span>
           )}
           <span>{locator}</span>
           {quote.external && (

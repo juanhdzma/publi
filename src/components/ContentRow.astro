@@ -1,6 +1,8 @@
 ---
 import Rating from './Rating.astro';
-import { formatDate, slugifyTag, type ContentItem } from '../lib/content';
+import type { ContentItem } from '../lib/content';
+import { formatDate, isoDate } from '../lib/format';
+import { slugifyTag } from '../lib/tags';
 
 type Props = {
   item: ContentItem;
@@ -27,7 +29,7 @@ const tagSlugs = item.tags.map(slugifyTag).join(' ');
           </>
         )
       }
-      <time datetime={item.publishedAt.toISOString()}>{formatDate(item.publishedAt)}</time>
+      <time datetime={isoDate(item.publishedAt)}>{formatDate(item.publishedAt)}</time>
       <span aria-hidden="true">·</span>
       <span>{item.readingMinutes} min</span>
       {item.rating && <Rating value={item.rating} />}

@@ -14,7 +14,6 @@ export async function getStaticPaths() {
 
 const { item } = Astro.props;
 const { Content } = await render(item.entry);
-const { data } = item.entry;
 ---
 
 <ProseLayout
@@ -24,8 +23,9 @@ const { data } = item.entry;
   publishedAt={item.publishedAt}
   tags={item.tags}
   readingMinutes={item.readingMinutes}
-  references={data.references}
-  quotes={item.quotes}
+  references={item.references}
+  featuredQuote={item.featuredQuote}
+  otherQuotes={item.otherQuotes}
   author={item.author}
   rating={item.rating}
 >

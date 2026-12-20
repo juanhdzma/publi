@@ -1,11 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import QuoteCard from '../../components/QuoteCard.astro';
-import { getAllQuotes } from '../../lib/content';
+import { getAllQuotes, getQuoteStats } from '../../lib/content';
 
 const quotes = await getAllQuotes();
-const authors = new Set(quotes.map((q) => q.attribution)).size;
-const loose = quotes.filter((q) => !q.kind).length;
+const { summary } = await getQuoteStats();
 ---
 
 <BaseLayout
@@ -15,13 +14,7 @@ const loose = quotes.filter((q) => !q.kind).length;
   <header class="page-header">
     <h1 class="page-title">Citas</h1>
 
-    <p class="page-intro">
-      {
-        quotes.length === 0
-          ? 'Todavía no hay citas.'
-          : `${quotes.length} frases de ${authors} ${authors === 1 ? 'autor' : 'autores'}. ${loose} sueltas, el resto salió de los libros y ensayos del sitio.`
-      }
-    </p>
+    <p class="page-intro">{summary}</p>
   </header>
 
   <div class="mt-10 gap-x-12 sm:columns-2">

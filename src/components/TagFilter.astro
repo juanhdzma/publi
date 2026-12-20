@@ -1,5 +1,5 @@
 ---
-import type { TagSummary } from '../lib/content';
+import type { TagSummary } from '../lib/tags';
 
 type Props = {
   tags: TagSummary[];
@@ -30,12 +30,15 @@ const { tags, total } = Astro.props;
   }
 </div>
 
+<p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
+
 <script>
   const root = document.querySelector<HTMLElement>('[data-tag-filter]');
 
   if (root) {
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-tag]')];
     const items = [...document.querySelectorAll<HTMLElement>('[data-entry-tags]')];
+    const status = document.querySelector<HTMLElement>('[data-filter-status]');
     const lists = [...document.querySelectorAll<HTMLElement>('[data-filterable]')];
 
     const known = new Set(buttons.map((button) => button.dataset.tag!).filter(Boolean));
@@ -67,9 +70,13 @@ const { tags, total } = Astro.props;
           (item) => !item.hidden,
         ).length;
 
-        list.dataset.visible = String(visible);
         const empty = list.parentElement?.querySelector<HTMLElement>('[data-empty]');
         if (empty) empty.hidden = visible > 0;
+      }
+
+      if (status) {
+        const shown = items.filter((item) => !item.hidden).length;
+        status.textContent = `Entradas visibles: ${shown}`;
       }
 
       for (const button of buttons) {

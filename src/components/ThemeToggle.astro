@@ -1,11 +1,9 @@
----
----
-
 <button
   id="theme-toggle"
   type="button"
-  class="rounded-md p-2 text-ink-muted transition-colors hover:bg-line/40 hover:text-ink dark:text-ink-muted-dark dark:hover:bg-line-dark/50 dark:hover:text-ink-dark"
-  aria-label="Cambiar tema"
+  class="icon-button"
+  aria-label="Modo oscuro"
+  aria-pressed="false"
 >
   <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
     <circle cx="12" cy="12" r="4" />
@@ -18,11 +16,16 @@
 
 <script>
   const toggle = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+
+  const syncPressed = () => toggle?.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+  syncPressed();
 
   toggle?.addEventListener('click', () => {
-    const isDark = document.documentElement.classList.toggle('dark');
+    const isDark = root.classList.toggle('dark');
+    syncPressed();
 
-    /* Los hex viven en el meta, que es la única fuente: duplicarlos acá los
+    /* Los hex viven en el meta, que es la única fuente: duplicarlos aquí los
        desincroniza en el próximo cambio de paleta. */
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     const next = isDark ? meta?.dataset.dark : meta?.dataset.light;

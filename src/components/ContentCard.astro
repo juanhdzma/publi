@@ -1,7 +1,9 @@
 ---
 import Rating from './Rating.astro';
 import TagList from './TagList.astro';
-import { KIND_LABEL, formatDate, type ContentItem } from '../lib/content';
+import type { ContentItem } from '../lib/content';
+import { formatDate, isoDate } from '../lib/format';
+import { KINDS } from '../lib/kinds';
 
 type Props = {
   item: ContentItem;
@@ -17,8 +19,8 @@ const Heading = `h${level}` as const;
 
 <article class="entry">
   <div class="meta-row">
-    {showKind && <span class="meta-kind">{KIND_LABEL[item.kind]}</span>}
-    <time datetime={item.publishedAt.toISOString()}>{formatDate(item.publishedAt)}</time>
+    {showKind && <span class="meta-kind">{KINDS[item.kind].label}</span>}
+    <time datetime={isoDate(item.publishedAt)}>{formatDate(item.publishedAt)}</time>
     <span aria-hidden="true">·</span>
     <span>{item.readingMinutes} min</span>
   </div>

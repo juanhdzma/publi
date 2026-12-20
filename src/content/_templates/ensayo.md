@@ -9,8 +9,8 @@ publishedAt: 2026-08-12
 tags: ["software", "decisiones"] # opcional
 draft: false # opcional, default false
 
-# Opcional. Acá source sí suele hacer falta: en un ensayo propio, una cita sin
-# source se atribuye a vos.
+# Opcional. Aquí source sí suele hacer falta: en un ensayo propio, una cita sin
+# source se te atribuye a ti.
 quotes:
   - text: "Una frase tuya que resume el ensayo."
     featured: true # opcional, una sola por entrada

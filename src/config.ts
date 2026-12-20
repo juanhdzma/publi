@@ -3,11 +3,22 @@ export const SITE = {
   tagline: 'Resúmenes de libros y ensayos',
   description: 'Resúmenes de libros y ensayos que voy leyendo y escribiendo.',
   author: 'Juan Hernández',
+  lang: 'es',
+  locale: 'es-CO',
 } as const;
 
 export const UNKNOWN_AUTHOR = 'Desconocido';
 
-/* El color de la barra del browser. Va acá y no en `global.css` porque lo
+export const ROUTES = {
+  tags: '/tags/',
+  quotes: '/quotes/',
+} as const;
+
+export const HOME_RECENT_COUNT = 4;
+export const HOME_TOP_TAGS = 8;
+export const MAX_RATING = 5;
+
+/* El color de la barra del browser. Va aquí y no en `global.css` porque lo
    consume el `<meta>`, que no puede leer una custom property de CSS. */
 export const THEME_COLOR = {
   light: '#fdfaf4',

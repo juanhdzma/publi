@@ -1,11 +1,5 @@
 ---
-type Reference = {
-  title: string;
-  author?: string;
-  year?: string;
-  url?: string;
-  note?: string;
-};
+import type { Reference } from '../lib/schemas';
 
 type Props = {
   references: Reference[];
@@ -19,9 +13,9 @@ const { references } = Astro.props;
     <section class="aside-section">
       <h2 class="aside-title">Referencias</h2>
 
-      <ol class="mt-5 space-y-4 text-sm">
+      <ol class="ref-list">
         {references.map((ref, i) => (
-          <li class="grid grid-cols-[1.75rem_1fr] items-baseline">
+          <li class="ref-item">
             <span class="ref-index">[{i + 1}]</span>
 
             <span>
@@ -29,16 +23,16 @@ const { references } = Astro.props;
 
               {ref.url ? (
                 <a href={ref.url} rel="noopener noreferrer" class="ref-link">
-                  <cite class="not-italic">{ref.title}</cite>
+                  <cite>{ref.title}</cite>
                 </a>
               ) : (
                 <cite>{ref.title}</cite>
               )}
 
-              {ref.year && <span class="muted"> ({ref.year})</span>}
+              {ref.year && <span class="ref-year"> ({ref.year})</span>}
 
               {ref.note && (
-                <span class="muted mt-0.5 block">{ref.note}</span>
+                <span class="ref-note">{ref.note}</span>
               )}
             </span>
           </li>

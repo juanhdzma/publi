@@ -5,21 +5,10 @@ import TagList from '../components/TagList.astro';
 import PullQuote from '../components/PullQuote.astro';
 import References from '../components/References.astro';
 import QuoteList from '../components/QuoteList.astro';
-import {
-  KIND_PATH,
-  KIND_PLURAL,
-  formatDate,
-  type Kind,
-  type Quote,
-} from '../lib/content';
-
-type Reference = {
-  title: string;
-  author?: string;
-  year?: string;
-  url?: string;
-  note?: string;
-};
+import { formatDate, isoDate } from '../lib/format';
+import { KINDS, kindPath, type Kind } from '../lib/kinds';
+import type { Quote } from '../lib/quotes';
+import type { Reference } from '../lib/schemas';
 
 type Props = {
   kind: Kind;
@@ -29,7 +18,8 @@ type Props = {
   tags: string[];
   readingMinutes: number;
   references: Reference[];
-  quotes: Quote[];
+  featuredQuote?: Quote;
+  otherQuotes: Quote[];
   author?: string;
   rating?: number;
 };
@@ -42,13 +32,12 @@ const {
   tags,
   readingMinutes,
   references,
-  quotes,
+  featuredQuote,
+  otherQuotes,
   author,
   rating,
 } = Astro.props;
 
-const featured = quotes.find((q) => q.featured);
-const rest = quotes.filter((q) => q !== featured);
 ---
 
 <BaseLayout
@@ -57,15 +46,15 @@ const rest = quotes.filter((q) => q !== featured);
   type="article"
   publishedAt={publishedAt}
 >
-  <a href={`${KIND_PATH[kind]}/`} class="section-link">
+  <a href={kindPath(kind)} class="section-link">
     <span aria-hidden="true">←</span>
-    {KIND_PLURAL[kind]}
+    {KINDS[kind].plural}
   </a>
 
-  <article class="mx-auto max-w-[68ch]">
+  <article class="measure">
     <header class="page-header mt-6">
       <div class="meta-row">
-        <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
+        <time datetime={isoDate(publishedAt)}>{formatDate(publishedAt)}</time>
         <span aria-hidden="true">·</span>
         <span>{readingMinutes} min de lectura</span>
       </div>
@@ -89,11 +78,11 @@ const rest = quotes.filter((q) => q !== featured);
     </header>
 
     {
-      featured && (
+      featuredQuote && (
         <PullQuote
-          text={featured.text}
-          source={featured.attribution}
-          page={featured.page}
+          text={featuredQuote.text}
+          source={featuredQuote.attribution}
+          page={featuredQuote.page}
         />
       )
     }
@@ -102,14 +91,14 @@ const rest = quotes.filter((q) => q !== featured);
       <slot />
     </div>
 
-    <QuoteList quotes={rest} />
+    <QuoteList quotes={otherQuotes} />
 
     <References references={references} />
   </article>
 
-  <nav class="mx-auto mt-14 max-w-[68ch] border-t border-line pt-6 dark:border-line-dark">
-    <a href={`${KIND_PATH[kind]}/`} class="section-link">
-      <span aria-hidden="true">←</span> Ver todos los {KIND_PLURAL[kind].toLowerCase()}
+  <nav class="measure aside-section" aria-label="Volver al listado">
+    <a href={kindPath(kind)} class="section-link">
+      <span aria-hidden="true">←</span> Ver todos los {KINDS[kind].plural.toLowerCase()}
     </a>
   </nav>
 </BaseLayout>

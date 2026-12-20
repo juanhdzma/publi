@@ -3,18 +3,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContentCard from '../../components/ContentCard.astro';
 import QuoteCard from '../../components/QuoteCard.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
-import { getAllTags, getByTag, getQuotesByTag, countLabel } from '../../lib/content';
+import { ROUTES } from '../../config';
+import { getAllTags } from '../../lib/content';
+import { countLabel } from '../../lib/format';
 
 export async function getStaticPaths() {
   const tags = await getAllTags();
 
-  return Promise.all(
-    tags.map(async (tag) => {
-      const [items, quotes] = await Promise.all([getByTag(tag.slug), getQuotesByTag(tag.slug)]);
-
-      return { params: { tag: tag.slug }, props: { name: tag.name, items, quotes } };
-    }),
-  );
+  return tags.map((tag) => ({
+    params: { tag: tag.slug },
+    props: { name: tag.name, items: tag.items, quotes: tag.quoteItems },
+  }));
 }
 
 const { name, items, quotes } = Astro.props;
@@ -24,8 +23,8 @@ const { name, items, quotes } = Astro.props;
 const split = items.length > 0 && quotes.length > 0;
 ---
 
-<BaseLayout title={name} description={`Entradas en la categoría ${name}.`}>
-  <a href="/tags/" class="section-link"><span aria-hidden="true">←</span> Categorías</a>
+<BaseLayout title={name} description={`${countLabel(items.length, quotes.length)} en la categoría ${name}.`}>
+  <a href={ROUTES.tags} class="section-link"><span aria-hidden="true">←</span> Categorías</a>
 
   <header class="page-header mt-6">
     <h1 class="page-title">{name}</h1>
@@ -49,7 +48,7 @@ const split = items.length > 0 && quotes.length > 0;
   {
     quotes.length > 0 && (
       <section class={items.length > 0 ? 'mt-14' : 'mt-8'}>
-        {split && <SectionHeader title="Citas" href="/quotes/" linkLabel="Ver todas" />}
+        {split && <SectionHeader title="Citas" href={ROUTES.quotes} linkLabel="Ver todas" />}
 
         <div class="mt-5 gap-x-12 sm:columns-2">
           {quotes.map((quote) => (

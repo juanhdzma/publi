@@ -9,7 +9,7 @@ summary: "Una línea. Es lo que se lee en los listados y lo que va al feed."
 publishedAt: 2026-08-12
 
 rating: 4 # opcional, 1 a 5
-tags: ["historia", "biología"] # opcional; los acentos se normalizan solos
+tags: ["historia", "biología"] # opcional; los acentos y mayúsculas se normalizan solos, y un tag sin letras ni números falla el build
 draft: false # opcional, default false; en true no sale en ningún lado
 
 # Citas del libro. Opcional.

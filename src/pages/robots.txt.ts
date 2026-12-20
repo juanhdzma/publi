@@ -3,7 +3,7 @@ import type { APIContext } from 'astro';
 /* Endpoint y no `public/robots.txt`: la URL del sitemap es absoluta y sale de
    SITE_URL, que solo se conoce al buildear. */
 export function GET(context: APIContext) {
-  const base = context.site ?? new URL(context.url.origin);
+  const base = context.site!;
   const body = `User-agent: *
 Allow: /
 
