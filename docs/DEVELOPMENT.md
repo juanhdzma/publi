@@ -28,7 +28,7 @@ Run `npm run build` after touching anything in `src/styles/`: invalid Tailwind d
 
 ```sh
 docker build -t publi --build-arg SITE_URL=http://localhost:8002 . \
-  && docker run -d --name publi -p 8002:80 publi
+  && docker run -d --name publi -p 8002:8080 publi
 curl -sI http://localhost:8002/ | grep -i cache-control
 ```
 

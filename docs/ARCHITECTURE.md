@@ -4,7 +4,7 @@ Publi is a static site generator project: Astro renders markdown content collect
 
 ## System context
 
-One author writes markdown in git; anyone on the network reads the site. A push to `main` runs GitHub Actions (type check and tests, then a Docker image build with `SITE_URL`), publishes the image to `ghcr.io/juanhdzma/publi:latest`, and Portainer pulls it on the home server. The container listens on port 80 and has no published port: a reverse proxy on the same Docker network reaches it at `publi:80`. The only dependency outside the repo is GHCR at deploy time. The running site has no external calls; fonts are self-hosted.
+One author writes markdown in git; anyone on the network reads the site. A push to `main` runs GitHub Actions (type check and tests, then a Docker image build with `SITE_URL`), publishes the image to `ghcr.io/juanhdzma/publi:latest`, and Portainer pulls it on the home server. The container listens on port 8080 and has no published port: a reverse proxy on the same Docker network reaches it at `publi:80`. The only dependency outside the repo is GHCR at deploy time. The running site has no external calls; fonts are self-hosted.
 
 ## Layer map and dependency rule
 

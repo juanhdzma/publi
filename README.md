@@ -183,7 +183,7 @@ Published standalone quotes are also in the RSS feed, linking to `/quotes/#<id>`
 
 | I want to… | Run |
 |---|---|
-| Try it | `docker build -t publi --build-arg SITE_URL=http://localhost:8002 . && docker run -d -p 8002:80 publi` |
+| Try it | `docker build -t publi --build-arg SITE_URL=http://localhost:8002 . && docker run -d -p 8002:8080 publi` |
 | Work on the site | `npm install && npm run dev` (Node 22.23.4 or later; http://localhost:4321) |
 | Check types and run tests | `npm run check && npm test` |
 | Deploy | Push to `main`; details in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |

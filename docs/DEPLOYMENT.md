@@ -1,6 +1,6 @@
 # Deployment
 
-Publi ships as one image: a Node build stage produces `dist/`, an nginx stage serves it on port 80.
+Publi ships as one image: a Node build stage produces `dist/`, an nginx stage serves it on port 8080 as a non-root user (`nginx-unprivileged`).
 
 ## Pipeline
 
@@ -32,7 +32,7 @@ services:
     restart: unless-stopped
 ```
 
-It publishes no ports on purpose. nginx listens on 80 inside the container, so the Cloudflare Tunnel connector (`cloudflared`) on the same Docker network reaches it at `http://publi:80`. In the home server the stack joins only `public_network`, next to `cloudflared`.
+It publishes no ports on purpose. nginx listens on 8080 inside the container, so the Cloudflare Tunnel connector (`cloudflared`) on the same Docker network reaches it at `http://publi:8080`. In the home server the stack joins only `public_network`, next to `cloudflared`.
 
 The image has a healthcheck that requests `http://127.0.0.1/` every 30 seconds.
 
