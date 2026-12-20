@@ -34,3 +34,9 @@ test('formatDate renders es-CO in UTC without shifting the day', () => {
 test('isoDate keeps only YYYY-MM-DD', () => {
   assert.equal(isoDate(new Date('2026-08-12T15:30:00Z')), '2026-08-12');
 });
+
+test('seeQuotesLabel: singular and plural', async () => {
+  const { seeQuotesLabel } = await import('./format.ts');
+  assert.equal(seeQuotesLabel(1), 'Ver la cita');
+  assert.equal(seeQuotesLabel(3), 'Ver las 3 citas');
+});

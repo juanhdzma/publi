@@ -4,6 +4,8 @@ const WORDS_PER_MINUTE = 220;
 
 export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
+export const seeQuotesLabel = (n: number) => (n === 1 ? 'Ver la cita' : `Ver las ${n} citas`);
+
 export function countLabel(entries: number, quotes: number): string {
   return [
     entries > 0 && plural(entries, 'entrada', 'entradas'),

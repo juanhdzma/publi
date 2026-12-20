@@ -1,4 +1,5 @@
 ---
+import { ROUTES } from '../config';
 import type { Quote } from '../lib/quotes';
 
 type Props = {
@@ -23,7 +24,7 @@ const { quotes } = Astro.props;
         ))}
       </ul>
 
-      <a href="/quotes/" class="section-link mt-6 inline-block">Ver todas las citas del sitio</a>
+      <a href={ROUTES.quotes} class="section-link mt-6 inline-block">Ver todas las citas del sitio</a>
     </section>
   )
 }

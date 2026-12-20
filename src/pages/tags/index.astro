@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContentRow from '../../components/ContentRow.astro';
 import { getAllTags } from '../../lib/content';
-import { countLabel } from '../../lib/format';
+import { countLabel, seeQuotesLabel } from '../../lib/format';
 import { tagPath, tagTotal, tagsIntro, withWeights } from '../../lib/tags';
 
 const tags = withWeights(await getAllTags());
@@ -47,7 +47,7 @@ const tags = withWeights(await getAllTags());
 
           {section.quotes > 0 && (
             <a href={tagPath(section.slug)} class="section-link mt-3 inline-block">
-              Ver {section.quotes === 1 ? 'la cita' : `las ${section.quotes} citas`}
+              {seeQuotesLabel(section.quotes)}
             </a>
           )}
         </section>

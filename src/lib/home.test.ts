@@ -41,3 +41,9 @@ test('kind helpers', () => {
   assert.equal(kindPath('essays'), '/essays/');
   assert.equal(kindIntro('books', 3), 'Resúmenes de lo que voy leyendo. 3 en total.');
 });
+
+test('buildHomeData: column message is empty text without items, filtered text otherwise', () => {
+  const home = buildHomeData([item('books', 1)], []);
+  assert.equal(home.columns[0].message, home.columns[0].emptyFiltered);
+  assert.equal(home.columns[1].message, 'Todavía no hay ensayos.');
+});

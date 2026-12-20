@@ -10,6 +10,9 @@ export function buildHomeData<I extends { kind: Kind }>(items: I[], tags: TagSum
     empty: KINDS[kind].empty,
     emptyFiltered: KINDS[kind].emptyFiltered,
     items: items.filter((item) => item.kind === kind),
+  })).map((column) => ({
+    ...column,
+    message: column.items.length === 0 ? column.empty : column.emptyFiltered,
   }));
 
   const stats = [

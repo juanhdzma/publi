@@ -57,7 +57,7 @@ const { total, recent, topTags, columns, stats } = await getHomeData();
 
     <div class="mt-8 grid gap-x-10 gap-y-12 sm:grid-cols-2">
       {
-        columns.map(({ title, href, items, empty, emptyFiltered }) => (
+        columns.map(({ title, href, items, message }) => (
           <div>
             <h3 class="section-header section-title-sub">
               <a href={href} class="hover-accent">{title}</a>
@@ -70,7 +70,7 @@ const { total, recent, topTags, columns, stats } = await getHomeData();
             </ul>
 
             <p class="muted mt-4" data-empty hidden={items.length > 0}>
-              {items.length === 0 ? empty : emptyFiltered}
+              {message}
             </p>
           </div>
         ))

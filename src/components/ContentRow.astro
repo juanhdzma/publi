@@ -2,7 +2,6 @@
 import Rating from './Rating.astro';
 import type { ContentItem } from '../lib/content';
 import { formatDate, isoDate } from '../lib/format';
-import { slugifyTag } from '../lib/tags';
 
 type Props = {
   item: ContentItem;
@@ -13,10 +12,9 @@ type Props = {
 const { item, level = 3 } = Astro.props;
 
 const Heading = `h${level}` as const;
-const tagSlugs = item.tags.map(slugifyTag).join(' ');
 ---
 
-<li class="row" data-entry-tags={tagSlugs}>
+<li class="row" data-entry-tags={item.tagSlugs.join(' ')}>
   <a href={item.href} class="block py-4">
     <Heading class="row-title">{item.title}</Heading>
 
