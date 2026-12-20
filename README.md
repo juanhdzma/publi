@@ -18,11 +18,6 @@
 
 The site UI and all content are in Spanish.
 
-<!-- demo-video:start -->
-<!-- Pending: run /brag-slim, drag brag-output/brag.mp4 (<10 MB) into a GitHub issue comment,
-     paste the user-attachments URL on its own line here, then remove this comment. -->
-<!-- demo-video:end -->
-
 ![Home](docs/img/home.png)
 
 [Features](#features) · [How do I…](#how-do-i) · [Running](#running) · [Configuration](#configuration) · [Documentation](#documentation)
@@ -120,7 +115,7 @@ A `quotes` list in the frontmatter of a book or essay. Every quote also appears 
 quotes:
   - text: "The quote shown large above the body."
     page: "cap. 2"        # optional
-    featured: true        # optional, one per entry
+    featured: true        # optional, one per entry, more than one fails the build
   - text: "Another quote."
     source: "Other author"  # optional; defaults to the entry author
   - text: "A quote from an unknown author."

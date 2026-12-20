@@ -55,3 +55,9 @@ test('rating is an integer from 1 to MAX_RATING', () => {
   for (const rating of [1, 5]) assert.equal(bookSchema.safeParse({ ...book, rating }).success, true);
   for (const rating of [0, 6, 3.5]) assert.equal(bookSchema.safeParse({ ...book, rating }).success, false);
 });
+
+test('an entry accepts at most one featured quote', () => {
+  const featured = (n: number) => Array.from({ length: n }, (_, i) => ({ text: `c${i}`, featured: true }));
+  assert.equal(essaySchema.safeParse({ ...essay, quotes: featured(1) }).success, true);
+  assert.equal(essaySchema.safeParse({ ...essay, quotes: featured(2) }).success, false);
+});

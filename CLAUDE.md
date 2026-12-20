@@ -119,10 +119,8 @@ ensayo. `source` solo se usa cuando la frase es de un tercero. En `quotes.yml` l
   significa lo mismo.
 - **El texto de `null` vive en un solo lugar**: una constante en `src/config.ts` (valor
   `Desconocido`). Solo `src/lib/quotes.ts` lo importa; no hardcodear el texto.
-- **`publish: false` en una cita del frontmatter la deja solo dentro de la entrada**, fuera
-  de `/quotes/`. Por defecto se publica.
-- **Los blockquotes del cuerpo no entran a `/quotes/`.** Solo las citas del frontmatter y
-  las de `quotes.yml`.
+- `publish`, `featured` y los blockquotes del cuerpo están en el README ("Add quotes to an
+  entry"); ahí es la referencia de publicación.
 - **Sin campo `lang`.** Todo el contenido y la interfaz van en español.
 
 La lógica de atribución está en `src/lib/attribution.ts` (`npm test`, con `node --test`; toda `src/lib` salvo `content.ts` está libre de `astro:content` para poder probarse).
@@ -138,34 +136,20 @@ Si agregas un campo al schema, actualiza también el README — es la referencia
 
 ---
 
-## Tipografía
+## Tipografía e íconos
 
-Dos familias self-hosted vía `@fontsource-variable`: **Crimson Pro** (serif) e **Inter**
-(sans). Se importan las variantes `wght`, no las `opsz` — la mitad de KB y el eje óptico no
-se usa.
+Detalle de fonts e íconos en `docs/DEVELOPMENT.md`. Lo que no se ve en el código:
 
-**`src/styles/fonts.css` es el CSS de fontsource recortado a mano** a `latin` y `latin-ext`
-(8 `@font-face` en vez de 20). Ya no hay script ni chequeo en CI: si se actualiza
-fontsource y cambian los `unicode-range`, hay que rehacer el recorte.
-
-**Cambiar una font toca tres lugares**: `fonts.css`, el `@theme` de `theme.css` y el
-`import` del preload en `BaseLayout.astro`. Tocar solo el último deja precargando la font
-anterior, y no falla el build ni el check.
-
----
-
-## Íconos
-
-`public/favicon.svg` es la fuente de `favicon.ico`, `apple-touch-icon.png` y `og.png`. Ya
-no hay script que los regenere: si cambia el logo, rehacer los tres a mano (180×180 y
-1200×630).
-
-El PNG de Apple se aplana sin canal alpha a propósito: iOS rellena cualquier
-transparencia con blanco o negro por su cuenta, y el ícono queda con un borde que no
-corresponde.
-
-`og.png` es la preview al compartir el link. Su URL en el `<head>` tiene que ser absoluta
-—las redes no resuelven rutas relativas— y sale de `Astro.site`, o sea de `SITE_URL`.
+- **Cambiar una font toca tres lugares**: `fonts.css`, el `@theme` de `theme.css` y el
+  `import` del preload en `BaseLayout.astro`. Tocar solo el último deja precargando la font
+  anterior, y no falla el build ni el check.
+- **`src/styles/fonts.css` está recortado a mano** a `latin` y `latin-ext`: si fontsource
+  cambia los `unicode-range`, hay que rehacer el recorte (no hay script ni chequeo en CI).
+- **`public/favicon.svg` es la fuente** de `favicon.ico`, `apple-touch-icon.png` y `og.png`;
+  se rehacen a mano. El PNG de Apple va sin alpha a propósito (iOS rellena la transparencia
+  con blanco o negro).
+- **La URL de `og.png` en el `<head>` es absoluta** y sale de `Astro.site` (`SITE_URL`); las
+  redes no resuelven rutas relativas.
 
 ---
 

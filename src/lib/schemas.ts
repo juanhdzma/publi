@@ -33,7 +33,10 @@ const shared = {
   publishedAt: z.coerce.date(),
   tags,
   draft: z.boolean().default(false),
-  quotes: z.array(quote).default([]),
+  quotes: z
+    .array(quote)
+    .refine((quotes) => quotes.filter((q) => q.featured).length <= 1, 'Solo una cita puede ser featured')
+    .default([]),
   references: z.array(reference).default([]),
 };
 
