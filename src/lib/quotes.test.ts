@@ -18,6 +18,12 @@ test('entryQuote attributes by source: inherit, named, null', () => {
   assert.equal(entryQuote({ ...base, source: null }, origin).attribution, 'Desconocido');
 });
 
+test('entryQuote showAttribution: false when inheriting, true when source is set or null', () => {
+  assert.equal(entryQuote(base, origin).showAttribution, false);
+  assert.equal(entryQuote({ ...base, source: 'Will Durant' }, origin).showAttribution, true);
+  assert.equal(entryQuote({ ...base, source: null }, origin).showAttribution, true);
+});
+
 test('entryQuote falls back to the site author for essays and links to the entry', () => {
   const quote = entryQuote(base, { ...origin, kind: 'essays', author: undefined });
   assert.equal(quote.attribution, 'Juan Hernández');
@@ -28,13 +34,15 @@ test('entryQuote falls back to the site author for essays and links to the entry
 
 test('standaloneQuote: unknown author, external link and standalone flag', () => {
   const data = { text: 'x', publishedAt: new Date('2026-01-01'), tags: [], draft: false };
-  const loose = standaloneQuote(data);
+  const loose = standaloneQuote(data, 'q1');
   assert.equal(loose.attribution, 'Desconocido');
   assert.equal(loose.standalone, true);
   assert.equal(loose.kind, undefined);
   assert.equal(loose.external, false);
+  assert.equal(loose.id, 'q1');
+  assert.equal(loose.showAttribution, true);
 
-  const linked = standaloneQuote({ ...data, author: 'Ada', source: 'Notas', url: 'https://ejemplo.com' });
+  const linked = standaloneQuote({ ...data, author: 'Ada', work: 'Notas', url: 'https://ejemplo.com' }, 'q2');
   assert.equal(linked.attribution, 'Ada');
   assert.equal(linked.origin, 'Notas');
   assert.equal(linked.external, true);
@@ -42,7 +50,7 @@ test('standaloneQuote: unknown author, external link and standalone flag', () =>
 
 test('quoteStats counts quotes, distinct authors and standalone ones', () => {
   const data = { text: 'x', publishedAt: new Date('2026-01-01'), tags: [], draft: false };
-  const quotes = [entryQuote(base, origin), standaloneQuote({ ...data, author: 'Ada' }), standaloneQuote(data)];
+  const quotes = [entryQuote(base, origin), standaloneQuote({ ...data, author: 'Ada' }, 'q3'), standaloneQuote(data, 'q1')];
 
   const stats = quoteStats(quotes);
 

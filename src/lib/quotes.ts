@@ -5,6 +5,8 @@ import type { Kind } from './kinds.ts';
 import type { EntryQuote, StandaloneQuoteData } from './schemas.ts';
 
 export type Quote = {
+  /** Solo las citas sueltas: es el id de quotes.yml. */
+  id?: string;
   text: string;
   page?: string;
   featured: boolean;
@@ -13,6 +15,8 @@ export type Quote = {
   publishedAt: Date;
   /** Quién dijo la frase. Por defecto el autor del libro, o el del ensayo. */
   attribution: string;
+  /** true cuando la cita nombra a su autor (source definido, incluso null); false cuando hereda el de la entrada. */
+  showAttribution: boolean;
   /** De dónde salió: la entrada que la contiene, o la obra en una cita suelta. */
   origin?: string;
   originHref?: string;
@@ -48,6 +52,7 @@ export function entryQuote(quote: EntryQuote, origin: QuoteOrigin): Quote {
     publish: quote.publish,
     publishedAt: origin.publishedAt,
     attribution: resolveAttribution(quote.source, origin.author ?? SITE.author, UNKNOWN_AUTHOR),
+    showAttribution: quote.source !== undefined,
     origin: origin.title,
     originHref: origin.href,
     kind: origin.kind,
@@ -56,14 +61,16 @@ export function entryQuote(quote: EntryQuote, origin: QuoteOrigin): Quote {
   };
 }
 
-export function standaloneQuote(data: StandaloneQuoteData): Quote {
+export function standaloneQuote(data: StandaloneQuoteData, id: string): Quote {
   return {
+    id,
     text: data.text,
     featured: false,
     publish: true,
     publishedAt: data.publishedAt,
     attribution: data.author ?? UNKNOWN_AUTHOR,
-    origin: data.source,
+    showAttribution: true,
+    origin: data.work,
     originHref: data.url,
     external: Boolean(data.url),
     standalone: true,

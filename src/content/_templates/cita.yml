@@ -10,7 +10,7 @@
   author: "Quien la dijo" # opcional; sin author (o null) se muestra "Desconocido"
   publishedAt: 2026-08-12
 
-  source: "La obra de donde sale" # opcional
-  url: "https://ejemplo.com" # opcional, vuelve la fuente un link externo
+  work: "La obra de donde sale" # opcional
+  url: "https://ejemplo.com" # opcional, vuelve la obra un link externo
   tags: ["software"] # opcional
   draft: false # opcional, default false

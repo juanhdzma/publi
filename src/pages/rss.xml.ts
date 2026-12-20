@@ -1,11 +1,10 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getAllPublished } from '../lib/content';
-import { KINDS } from '../lib/kinds';
+import { getFeedItems } from '../lib/content';
 import { SITE } from '../config';
 
 export async function GET(context: APIContext) {
-  const items = await getAllPublished();
+  const items = await getFeedItems(context.site!);
 
   return rss({
     title: `${SITE.title} — ${SITE.tagline}`,
@@ -13,12 +12,6 @@ export async function GET(context: APIContext) {
     site: context.site!,
     trailingSlash: true,
     customData: `<language>${SITE.lang}</language>`,
-    items: items.map((item) => ({
-      title: item.author ? `${item.title} — ${item.author}` : item.title,
-      description: item.summary,
-      pubDate: item.publishedAt,
-      link: item.href,
-      categories: [KINDS[item.kind].label, ...item.tags],
-    })),
+    items,
   });
 }

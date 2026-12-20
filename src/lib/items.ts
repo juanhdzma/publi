@@ -25,8 +25,15 @@ export type ContentItem<E = unknown> = {
   entry: E;
 };
 
-export const byNewest = (a: { publishedAt: Date }, b: { publishedAt: Date }) =>
-  b.publishedAt.valueOf() - a.publishedAt.valueOf();
+type Sortable = { publishedAt: Date; title?: string; text?: string; slug?: string; id?: string };
+
+const label = (item: Sortable) => item.title ?? item.text ?? '';
+const key = (item: Sortable) => item.slug ?? item.id ?? '';
+
+export const byNewest = (a: Sortable, b: Sortable) =>
+  b.publishedAt.valueOf() - a.publishedAt.valueOf() ||
+  label(a).localeCompare(label(b), 'es') ||
+  key(a).localeCompare(key(b), 'es');
 
 export function toContentItem<E extends EntryLike>(kind: Kind, entry: E): ContentItem<E> {
   const { data } = entry;

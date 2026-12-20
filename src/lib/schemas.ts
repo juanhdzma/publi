@@ -48,7 +48,7 @@ export const essaySchema = z.object(shared);
 export const standaloneQuoteSchema = z.object({
   text,
   author: text.nullable().optional(),
-  source: text.optional(),
+  work: text.optional(),
   url: httpUrl.optional(),
   publishedAt: z.coerce.date(),
   tags,

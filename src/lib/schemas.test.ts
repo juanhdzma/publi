@@ -21,6 +21,12 @@ test('strings are trimmed and empty ones rejected', () => {
   assert.equal(bookSchema.safeParse({ ...essay, author: ' ' }).success, false);
 });
 
+test('standalone quote takes work, not source', () => {
+  assert.equal(standaloneQuoteSchema.parse({ ...loose, work: 'Obra' }).work, 'Obra');
+  assert.equal('source' in standaloneQuoteSchema.parse({ ...loose, source: 'Obra' }), false);
+  assert.equal(standaloneQuoteSchema.safeParse({ ...loose, work: '' }).success, false);
+});
+
 test('source null stays null (unknown author)', () => {
   const parsed = essaySchema.parse({ ...essay, quotes: [{ text: 'x', source: null }] });
   assert.equal(parsed.quotes[0].source, null);

@@ -53,3 +53,18 @@ test('byNewest sorts descending by publishedAt', () => {
     ['2026-03-01', '2026-02-01', '2026-01-01'],
   );
 });
+
+test('byNewest breaks date ties by title (es) and then by slug or id', () => {
+  const day = new Date('2026-01-01');
+  const rows = [
+    { publishedAt: day, title: 'Zeta', slug: 'a' },
+    { publishedAt: day, title: 'Ñandú', slug: 'b' },
+    { publishedAt: day, title: 'Ábaco', slug: 'z' },
+    { publishedAt: day, title: 'Ábaco', slug: 'c' },
+    { publishedAt: day, text: 'Ábaco', id: 'b' },
+  ];
+  const order = (list: typeof rows) => list.sort(byNewest).map((r) => r.slug ?? r.id);
+
+  assert.deepEqual(order([...rows]), ['b', 'c', 'z', 'b', 'a']);
+  assert.deepEqual(order([...rows].reverse()), ['b', 'c', 'z', 'b', 'a']);
+});
