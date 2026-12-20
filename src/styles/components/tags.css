@@ -1,0 +1,78 @@
+@layer components {
+  /* ---------------------------------------------------------------------
+     Nube de categorías. La página solo pasa --weight (0 a 1); el rango de
+     tamaños se define aquí, así que la escala completa se cambia en un lugar.
+     --------------------------------------------------------------------- */
+  .tag-cloud {
+    @apply flex flex-wrap items-baseline gap-x-7 gap-y-4;
+  }
+
+  .cloud-tag {
+    --weight: 0;
+    --cloud-min: 1.375rem;
+    --cloud-range: 2.5rem;
+
+    font-size: calc(var(--cloud-min) + var(--weight) * var(--cloud-range));
+    @apply font-serif leading-none transition-colors;
+  }
+
+  .stat:hover .stat-value,
+  .row:hover .row-title,
+  .cloud-tag:hover {
+    @apply text-accent;
+  }
+
+  .dark .stat:hover .stat-value,
+  .dark .row:hover .row-title,
+  .dark .cloud-tag:hover {
+    @apply text-accent-dark;
+  }
+
+  .cloud-count {
+    @apply align-super text-xs tabular-nums text-ink-muted dark:text-ink-muted-dark;
+  }
+
+  /* El header es sticky: sin esto el ancla deja el título tapado. */
+  .tag-section {
+    scroll-margin-top: var(--header-offset);
+  }
+
+  .tag-section-name {
+    @apply font-serif text-2xl leading-tight;
+  }
+
+  .tag-section-count {
+    @apply shrink-0 text-sm tabular-nums text-ink-muted dark:text-ink-muted-dark;
+  }
+
+  /* ---------------------------------------------------------------------
+     Chips: navegables (tag) y de filtro (botón con estado).
+     --------------------------------------------------------------------- */
+  .chip {
+    @apply inline-flex items-baseline gap-1.5 rounded-full border border-line text-ink-muted transition-colors;
+    @apply hover:border-accent/40 hover:bg-accent/5 hover:text-accent;
+    @apply dark:border-line-dark dark:text-ink-muted-dark dark:hover:border-accent-dark/40 dark:hover:bg-accent-dark/10 dark:hover:text-accent-dark;
+  }
+
+  .chip-sm {
+    @apply min-h-6 px-2 py-0.5 text-xs;
+  }
+
+  .chip-md {
+    @apply px-2.5 py-1 text-sm;
+  }
+
+  /* Un chip que además es botón de filtro: mismo chip, con estado. */
+  button.chip {
+    @apply cursor-pointer;
+  }
+
+  .chip[aria-pressed='true'] {
+    @apply border-accent bg-accent text-paper hover:text-paper;
+    @apply dark:border-accent-dark dark:bg-accent-dark dark:text-paper-dark dark:hover:text-paper-dark;
+  }
+
+  .chip-count {
+    @apply text-xs tabular-nums opacity-60;
+  }
+}

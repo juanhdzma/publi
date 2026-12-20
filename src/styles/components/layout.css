@@ -1,0 +1,127 @@
+@layer components {
+  .muted {
+    @apply text-ink-muted dark:text-ink-muted-dark;
+  }
+
+  .hover-accent {
+    @apply transition-colors hover:text-accent dark:hover:text-accent-dark;
+  }
+
+  .page-container {
+    @apply mx-auto w-full max-w-(--width-page) px-6;
+  }
+
+  .measure {
+    @apply mx-auto max-w-(--measure);
+  }
+
+  /* ---------------------------------------------------------------------
+     Salto al contenido: primer tabulable de la página, visible solo con
+     foco de teclado.
+     --------------------------------------------------------------------- */
+  .skip-link {
+    @apply fixed top-4 left-4 z-50 -translate-y-20 rounded-md border border-line bg-paper px-4 py-2 text-sm transition-transform;
+    @apply dark:border-line-dark dark:bg-paper-dark;
+  }
+
+  .skip-link:focus-visible {
+    @apply translate-y-0;
+  }
+
+  /* El header sticky taparía el arranque del contenido al saltar. */
+  .main {
+    scroll-margin-top: var(--header-offset);
+  }
+
+  /* ---------------------------------------------------------------------
+     Header y footer del sitio.
+     --------------------------------------------------------------------- */
+  .site-header {
+    @apply sticky top-0 z-20 border-b border-line bg-paper/85 backdrop-blur-md dark:border-line-dark dark:bg-paper-dark/85;
+  }
+
+  .site-header-inner {
+    @apply flex items-center justify-between gap-4 py-4;
+  }
+
+  .site-nav {
+    @apply flex items-center gap-0.5 text-sm;
+  }
+
+  .nav-link {
+    @apply rounded-md px-2 py-1.5 text-ink-muted transition-colors hover:text-ink aria-[current]:font-medium aria-[current]:text-ink;
+    @apply dark:text-ink-muted-dark dark:hover:text-ink-dark dark:aria-[current]:text-ink-dark;
+  }
+
+  .icon-button {
+    @apply rounded-md p-2 text-ink-muted transition-colors hover:bg-line/40 hover:text-ink;
+    @apply dark:text-ink-muted-dark dark:hover:bg-line-dark/50 dark:hover:text-ink-dark;
+  }
+
+  .site-footer {
+    @apply border-t border-line dark:border-line-dark;
+  }
+
+  .site-footer-inner {
+    @apply py-6 text-sm text-ink-muted dark:text-ink-muted-dark;
+  }
+
+  .rating {
+    @apply inline-flex gap-px align-middle text-accent dark:text-accent-dark;
+  }
+
+  .rating-star {
+    @apply size-3.5 fill-current;
+  }
+
+  .rating-star-off {
+    @apply opacity-20;
+  }
+
+  /* ---------------------------------------------------------------------
+     Cabecera de página: el bloque de título que abre libros, ensayos,
+     citas, categorías y cada tag.
+     --------------------------------------------------------------------- */
+  .page-header {
+    @apply border-b border-line pb-7 dark:border-line-dark;
+  }
+
+  .page-title {
+    @apply font-serif text-4xl tracking-tight text-balance sm:text-5xl;
+  }
+
+  .page-intro {
+    @apply mt-4 max-w-[55ch] text-lg leading-relaxed text-pretty text-ink-muted dark:text-ink-muted-dark;
+  }
+
+  /* ---------------------------------------------------------------------
+     Marca del header.
+     --------------------------------------------------------------------- */
+  .site-brand {
+    @apply flex items-center gap-2.5 font-semibold tracking-tight transition-colors;
+    @apply hover:text-accent dark:hover:text-accent-dark;
+  }
+
+  .site-mark {
+    @apply size-[30px] shrink-0 rounded-md ring-1 ring-line dark:ring-line-dark;
+  }
+
+  /* ---------------------------------------------------------------------
+     Encabezado de sección dentro de una página.
+     --------------------------------------------------------------------- */
+  .section-header {
+    @apply flex items-baseline justify-between gap-4 border-b border-line pb-2 dark:border-line-dark;
+  }
+
+  .section-title {
+    @apply text-sm font-semibold tracking-[0.12em] text-ink uppercase dark:text-ink-dark;
+  }
+
+  .section-title-sub {
+    @apply text-xs font-semibold tracking-[0.12em] text-ink-muted uppercase dark:text-ink-muted-dark;
+  }
+
+  .section-link {
+    @apply shrink-0 text-sm text-ink-muted transition-colors hover:text-accent dark:text-ink-muted-dark dark:hover:text-accent-dark;
+  }
+}

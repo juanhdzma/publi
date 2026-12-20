@@ -18,8 +18,9 @@ export const HOME_RECENT_COUNT = 4;
 export const HOME_TOP_TAGS = 8;
 export const MAX_RATING = 5;
 
-/* El color de la barra del browser. Va aquí y no en `global.css` porque lo
-   consume el `<meta>`, que no puede leer una custom property de CSS. */
+/* El color de la barra del browser. Va aquí y no en el CSS porque lo consume
+   el `<meta>`, que no puede leer una custom property. Es hex y el @theme es
+   oklch: `src/lib/theme.test.ts` falla si dejan de coincidir. */
 export const THEME_COLOR = {
   light: '#fdfaf4',
   dark: '#120f0c',

@@ -1,0 +1,99 @@
+@layer components {
+  /* ---------------------------------------------------------------------
+     Cita suelta en la grilla de /quotes/.
+     --------------------------------------------------------------------- */
+  /* El separador va como padding y no como margen: en multicol, el margen
+     inferior de la última cita de una columna se arrastra al tope de la
+     siguiente y la desalinea. Dentro del box no se arrastra. */
+  .quote {
+    @apply relative break-inside-avoid border-t-2 border-ink/10 pt-5 pb-10 dark:border-ink-dark/15;
+  }
+
+  .quote-text {
+    @apply font-serif text-xl leading-snug text-pretty;
+  }
+
+  .quote-author {
+    @apply block font-medium not-italic;
+  }
+
+  .quote-origin {
+    @apply mt-1 inline-flex items-center gap-1.5 text-ink-muted transition-colors before:absolute before:inset-0 hover:text-accent dark:text-ink-muted-dark dark:hover:text-accent-dark;
+  }
+
+  .quote-caption {
+    @apply mt-3.5 text-sm;
+  }
+
+  .quote-kind {
+    @apply text-[0.7rem] tracking-[0.08em] uppercase;
+  }
+
+  .quote-arrow {
+    @apply text-xs;
+  }
+
+  /* ---------------------------------------------------------------------
+     Bloques al pie de una entrada: citas y referencias.
+     --------------------------------------------------------------------- */
+  .aside-section {
+    @apply mt-14 border-t border-line pt-8 dark:border-line-dark;
+  }
+
+  .aside-title {
+    @apply text-sm font-medium tracking-wide text-ink-muted uppercase dark:text-ink-muted-dark;
+  }
+
+  .quote-item {
+    @apply border-l-2 border-line pl-5 dark:border-line-dark;
+  }
+
+  .quote-item-text {
+    @apply font-serif leading-snug text-pretty;
+  }
+
+  .quote-item-page {
+    @apply mt-1.5 text-sm text-ink-muted dark:text-ink-muted-dark;
+  }
+
+  .ref-list {
+    @apply mt-5 space-y-4 text-sm;
+  }
+
+  .ref-item {
+    @apply grid grid-cols-[1.75rem_1fr] items-baseline;
+  }
+
+  .ref-note {
+    @apply mt-0.5 block text-ink-muted dark:text-ink-muted-dark;
+  }
+
+  .ref-year {
+    @apply text-ink-muted dark:text-ink-muted-dark;
+  }
+
+  .ref-index {
+    @apply text-ink-muted tabular-nums dark:text-ink-muted-dark;
+  }
+
+  .ref-link {
+    @apply text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent;
+    @apply dark:text-accent-dark dark:decoration-accent-dark/40 dark:hover:decoration-accent-dark;
+  }
+
+  .pull-quote {
+    @apply relative my-10 border-l-2 border-accent/50 pl-6 dark:border-accent-dark/50;
+  }
+
+  .pull-quote-mark {
+    @apply absolute -top-4 -left-1 font-serif text-6xl leading-none text-accent/20 select-none dark:text-accent-dark/20;
+  }
+
+  .pull-quote-text {
+    @apply font-serif text-xl leading-snug text-pretty italic;
+  }
+
+  .pull-quote-caption {
+    @apply mt-3 text-sm text-ink-muted not-italic dark:text-ink-muted-dark;
+  }
+}

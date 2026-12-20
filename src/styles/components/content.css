@@ -1,0 +1,83 @@
+@layer components {
+  /* ---------------------------------------------------------------------
+     Banda de contadores que abre el home.
+     --------------------------------------------------------------------- */
+  .stat-band {
+    @apply grid grid-cols-3 divide-x divide-line border-y border-line dark:divide-line-dark dark:border-line-dark;
+  }
+
+  .stat {
+    @apply flex h-full flex-col-reverse gap-1 px-6 py-6 transition-colors hover:bg-accent/[0.04] dark:hover:bg-accent-dark/[0.07];
+  }
+
+  .stat-value {
+    @apply font-serif text-4xl leading-none tabular-nums transition-colors sm:text-5xl;
+  }
+
+  .stat-band > :first-child .stat {
+    @apply pl-0;
+  }
+
+  .stat-label {
+    @apply text-sm tracking-wide text-ink-muted dark:text-ink-muted-dark;
+  }
+
+  /* ---------------------------------------------------------------------
+     Metadatos: fecha, duración, tipo de entrada.
+     --------------------------------------------------------------------- */
+  .meta-row {
+    @apply flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-ink-muted dark:text-ink-muted-dark;
+  }
+
+  .meta-kind {
+    @apply font-medium tracking-[0.08em] text-accent uppercase dark:text-accent-dark;
+  }
+
+  /* ---------------------------------------------------------------------
+     Entrada completa: la tarjeta de los listados y de "lo más reciente".
+     --------------------------------------------------------------------- */
+  .entry {
+    @apply relative border-t-2 border-ink/10 pt-4 dark:border-ink-dark/15;
+  }
+
+  .entry-title {
+    @apply mt-2 font-serif text-2xl leading-tight text-balance;
+  }
+
+  .entry-link {
+    @apply underline-offset-4 decoration-accent/0 transition-all before:absolute before:inset-0;
+  }
+
+  .entry:hover .entry-link {
+    @apply underline decoration-accent/60;
+  }
+
+  .dark .entry:hover .entry-link {
+    @apply decoration-accent-dark/60;
+  }
+
+  .entry-byline {
+    @apply mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-muted dark:text-ink-muted-dark;
+  }
+
+  .entry-summary {
+    @apply mt-2.5 leading-relaxed text-pretty text-ink-muted dark:text-ink-muted-dark;
+  }
+
+  /* ---------------------------------------------------------------------
+     Fila compacta: listas de dos columnas y el índice de categorías.
+     --------------------------------------------------------------------- */
+  .row {
+    @apply relative border-b border-line dark:border-line-dark;
+  }
+
+  /* El filtro esconde filas con [hidden], y `:last-child` es estructural: sin
+     esto queda un borde colgando bajo la última fila visible. */
+  .row:not([hidden]):not(:has(~ .row:not([hidden]))) {
+    @apply border-b-0;
+  }
+
+  .row-title {
+    @apply font-serif text-lg leading-snug text-pretty transition-colors;
+  }
+}
