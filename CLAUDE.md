@@ -34,8 +34,8 @@ reverse proxy, contra `publi:80`. El `8002` solo existe en el `docker run` local
 override de Compose a propósito, para que ningún puerto pueda viajar al server.
 
 Los headers de seguridad y el cache viven a nivel `server` en `docker/nginx.conf`. Un `location`
-que declare su propio `add_header` pierde los del `server`: si agregás uno, no le pongas
-`add_header` o repetí los tres. Se verifica así:
+que declare su propio `add_header` pierde los del `server`: si agregas uno, no le pongas
+`add_header` o repite los tres. Se verifica así:
 
 ```sh
 curl -sI http://localhost:8002/_astro/<hash>.css | grep -i x-frame
@@ -44,7 +44,7 @@ curl -sI http://localhost:8002/_astro/<hash>.css | grep -i x-frame
 El HTML sale con `expires -1` (`Cache-Control: no-cache`) a propósito: es lo único que no puede cachearse,
 porque referencia los `/_astro/` hasheados y un deploy nuevo los renombra.
 
-**`npm run check` no alcanza si tocaste `global.css`.** Las directivas inválidas de Tailwind
+**`npm run check` no alcanza si tocas `global.css`.** Las directivas inválidas de Tailwind
 solo aparecen en `build`. Ya pasó dos veces: `check` daba 0 errores y `build` fallaba.
 
 El container tiene healthcheck. Esperar a que resuelva antes de dar algo por bueno:
@@ -68,7 +68,7 @@ Solo layout (grid, flex, gaps, márgenes) más las clases del sistema definidas 
 
 El motivo es concreto: cuando los estilos estaban repartidos como utilities en cada `.astro`,
 un rediseño dejó `/tags/` atrás con el diseño viejo porque había que acordarse de tocarla.
-Si agregás una variante nueva, va al `@layer components`, no al markup.
+Si agregas una variante nueva, va al `@layer components`, no al markup.
 
 Los tokens de color y tipografía están en `@theme`: `ink`, `ink-muted`, `paper`, `line`,
 `accent`, cada uno con variante `-dark`.
@@ -116,20 +116,20 @@ ensayo. `source` solo se usa cuando la frase es de un tercero.
   `.nullable().optional()`. En `quotes.yml`, `author` pasa a opcional y ausente o `null`
   significa lo mismo.
 - **El texto de `null` vive en un solo lugar**: una constante en `src/config.ts` (valor
-  `Desconocido`). Páginas, RSS y tags leen de ahí; no hardcodear el texto.
+  `Desconocido`). Solo `src/lib/quotes.ts` lo importa; no hardcodear el texto.
 - **`publish: false` en una cita del frontmatter la deja solo dentro de la entrada**, fuera
   de `/quotes/`. Por defecto se publica.
 - **Los blockquotes del cuerpo no entran a `/quotes/`.** Solo las citas del frontmatter y
   las de `quotes.yml`.
 - **Sin campo `lang`.** Todo el contenido y la interfaz van en español.
 
-La lógica de atribución está en `src/lib/attribution.ts` (`npm test`, con `node --test`).
+La lógica de atribución está en `src/lib/attribution.ts` (`npm test`, con `node --test`; toda `src/lib` salvo `content.ts` está libre de `astro:content` para poder probarse).
 
 `getAllTags()` recorre entradas **y** citas sueltas y devuelve `entries` y `quotes` por
-separado: el filtro del home solo puede esconder entradas, y si el chip mostrara el total el
+separado, más `items` y `quoteItems` ya agrupados por tag: el filtro del home solo puede esconder entradas, y si el chip mostrara el total el
 número no coincidiría con lo que filtra. El total es `tagTotal(tag)`.
 
-Si agregás un campo al schema, actualizá también el README — es la referencia de publicación.
+Si agregas un campo al schema, actualiza también el README — es la referencia de publicación.
 
 ---
 
@@ -196,12 +196,12 @@ corresponde.
   separador de `.quote` es `pb-10` y no `mb-10`. Vale para cualquier hijo que se agregue a
   ese contenedor: espaciar con padding.
 - **Los headings salen por prop, no fijos.** `ContentCard` y `ContentRow` reciben `level`
-  porque cuelgan de encabezados distintos según la página. Si los ponés fijos, alguna página
+  porque cuelgan de encabezados distintos según la página. Si los pones fijos, alguna página
   salta de `h1` a `h3`.
 - El **color de la barra del browser** vive en `THEME_COLOR` (`src/config.ts`) y viaja al
   cliente en los `data-light` / `data-dark` del `<meta name="theme-color">`. El toggle lee de
   ahí: no hardcodear los hex en el script, se desincronizan.
-- `dist/` local se desactualiza si corrés `check` pero no `build`. Al comparar HTML servido
+- `dist/` local se desactualiza si corres `check` pero no `build`. Al comparar HTML servido
   contra `dist/`, buildear primero.
 
 ---

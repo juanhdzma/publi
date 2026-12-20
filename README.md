@@ -11,7 +11,7 @@ Astro 7 + Tailwind v4 → HTML estático servido por nginx en un container.
 
 Un archivo markdown en la carpeta que corresponda. El nombre del archivo es la URL.
 
-**Hay plantillas listas en `src/content/_templates/`** — `libro.md`, `ensayo.md` y `cita.md`,
+**Hay plantillas listas en `src/content/_templates/`** — `libro.md`, `ensayo.md` y `cita.yml`,
 con todos los campos y un comentario en cada uno. Copiar la que toque a su carpeta, borrar
 los comentarios y escribir. Astro ignora todo lo que empieza con `_`, así que las plantillas
 no se publican.
@@ -90,7 +90,7 @@ quotes:
 ```
 
 `source` solo hace falta cuando la frase no es del autor de la entrada — por ejemplo si en
-un ensayo tuyo citás a otra persona. Con `source: null` la atribución es `Desconocido`
+un ensayo tuyo citas a otra persona. Con `source: null` la atribución es `Desconocido`
 (la constante `UNKNOWN_AUTHOR` de `src/config.ts`); ausente, hereda el autor de la entrada.
 `publish: false` deja la cita visible en su entrada pero fuera de `/quotes/`.
 
@@ -126,19 +126,18 @@ references:
 
 ## Desarrollo
 
-Requiere **Node 22+**.
+Requiere **Node 22.23+**.
 
 ```sh
 npm install
 npm run dev      # localhost:4321
 npm run build    # → dist/
 npm run check    # astro check (tipos)
+npm test         # node --test sobre src/lib
 npm run preview
 ```
 
 Para verificar contra nginx, ver el `docker build` / `docker run` de la sección Deploy.
-
----
 
 ---
 
@@ -179,7 +178,7 @@ Las tres primeras son endpoints (`src/pages/*.ts`), no archivos en `public/`: ne
 ## Deploy
 
 El flujo es commit directo a `main` — sin ramas ni PRs. Push a `main` → el Action corre
-`astro check` + `astro build` + el chequeo de `fonts.css`, buildea la imagen y la sube a
+`astro check` + `npm test`, buildea la imagen y la sube a
 `ghcr.io/juanhdzma/publi:latest` → Portainer hace pull.
 
 **Pushear es deployar.** No hay paso intermedio ni aprobación.
@@ -207,7 +206,7 @@ No afecta el ruteo: define las URLs absolutas que se hornean en el HTML al build
 (`og:image`, `<link rel="canonical">` y el sitemap). Sin ese valor el build usa
 `http://localhost:4321`.
 
-Para un sitio interno da igual. Solo importa si lo exponés a internet y querés que la
+Para un sitio interno da igual. Solo importa si lo expones a internet y quieres que la
 preview al compartir el link cargue y que los buscadores lo indexen bien. En ese caso se
 configura en GitHub como **repository variable** (`Settings → Secrets and variables →
 Actions → Variables`), no como secret.
@@ -219,8 +218,8 @@ Actions → Variables`), no como secret.
 ```
 src/
 ├── content.config.ts    schemas de las 3 colecciones
-├── config.ts            título, tagline, descripción, autor
-├── lib/content.ts       queries, drafts, tags, citas, reading time
+├── config.ts            sitio, rutas, autor desconocido, tema, constantes del home
+├── lib/                 content (queries) · kinds · tags · format · quotes · attribution · schemas, con sus tests
 ├── content/             books/, essays/, quotes.yml, _templates/
 ├── layouts/             BaseLayout (chrome) · ProseLayout (lectura)
 ├── components/          tarjetas, filas, citas, chips, filtro
@@ -234,6 +233,4 @@ docker/nginx.conf        server block, headers y cache
 
 ## Pendientes
 
-- **Las citas de ejemplo están sin verificar.** Varias son paráfrasis y los números de
-  capítulo son aproximados. Contrastar contra el original antes de publicar.
 - TLS y exposición a internet del server casero. Mientras sea LAN no hace falta.
